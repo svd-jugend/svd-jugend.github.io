@@ -1,0 +1,1367 @@
+/* ============================================================
+   DESIGN SYSTEM: TACTICAL GRID & EDITORIAL ASYMMETRY
+   SV Dettingen/Erms Jugendschach — 2026 Premium Redesign
+   ============================================================ */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Farbpalette */
+  --color-dark:          #1a1410;          /* Warm black/charcoal */
+  --color-dark-surface:  #241c16;          /* Dark card surface */
+  --color-warm-white:    #faf8f4;          /* Creamy white canvas */
+  --color-cream:         #f3ede3;          /* Alternating sections background */
+  --color-cream-border:  rgba(26, 20, 16, 0.08); /* Fine dark lines */
+  
+  --color-primary:       #a6292d;          /* Chess red */
+  --color-primary-glow:  rgba(166, 41, 45, 0.15);
+  
+  --color-gold:          #D4AF37;          /* Classic gold */
+  --color-gold-subtle:   rgba(212, 175, 55, 0.15); /* Fine gold lines/coordinate tags */
+  --color-gold-glow:     rgba(212, 175, 55, 0.25);
+
+  /* Typografie-Tokens */
+  --font-display:        'Instrument Serif', Georgia, serif;
+  --font-accent:         'Cinzel', serif;
+  --font-body:           'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Transitions */
+  --ease-out-expo:       cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:       200ms;
+  --duration-base:       350ms;
+  --duration-slow:       750ms;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-dark);
+  background-color: var(--color-warm-white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Container --- */
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ============================================================
+   TYPOGRAFIE & LABELS
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-dark);
+  font-weight: 400;
+}
+
+/* Big editorial headings */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Eyebrows using royal Cinzel font */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.eyebrow::before {
+  content: '♛';
+  font-size: 0.8rem;
+  color: var(--color-gold);
+}
+
+/* ============================================================
+   THE TACTICAL GRID — COORDINATES & BORDERS
+   ============================================================ */
+
+.tactical-section {
+  position: relative;
+  border-bottom: 0.5px solid var(--color-cream-border);
+  padding: 6rem 0;
+}
+
+.tactical-section.dark {
+  background-color: var(--color-dark);
+  color: var(--color-warm-white);
+  border-bottom: 0.5px solid var(--color-gold-subtle);
+}
+
+.tactical-section.dark h1,
+.tactical-section.dark h2,
+.tactical-section.dark h3,
+.tactical-section.dark h4 {
+  color: var(--color-warm-white);
+}
+
+/* Asymmetric 12-Column Layout Grid */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.grid-left {
+  grid-column: span 4;
+  position: relative;
+}
+
+.grid-right {
+  grid-column: span 8;
+  position: relative;
+}
+
+@media (max-width: 992px) {
+  .editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .grid-left, .grid-right {
+    grid-column: span 12;
+  }
+}
+
+/* Decorative Chess Coordinates (A1, B3, etc.) */
+.coord-tag {
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  color: var(--color-gold);
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  border: 1px solid var(--color-gold-subtle);
+  padding: 0.15rem 0.35rem;
+  border-radius: 2px;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+/* Haarlinien-Trenner */
+.grid-line-x {
+  width: 100%;
+  height: 0.5px;
+  background-color: var(--color-cream-border);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.dark .grid-line-x {
+  background-color: var(--color-gold-subtle);
+}
+
+.grid-line-x.visible {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   HEADER & NAVIGATION
+   ============================================================ */
+
+.site-header-custom {
+  background-color: rgba(250, 248, 244, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--color-cream-border);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color var(--duration-base) var(--ease-out-expo);
+}
+
+.header-custom-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo-container-custom {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.logo-custom {
+  display: block;
+  max-height: 64px;
+  width: auto;
+}
+
+.welcome-text-block-custom {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-text-block-custom h1 {
+  font-family: var(--font-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.welcome-text-block-custom .subtitle-custom {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.navigation-custom ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.navigation-custom ul li a {
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.navigation-custom ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.navigation-custom ul li a:hover {
+  color: var(--color-primary);
+}
+
+.navigation-custom ul li a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navigation-custom ul li a.active {
+  color: var(--color-primary);
+}
+
+.navigation-custom ul li a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 900px) {
+  .header-custom-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .welcome-text-block-custom {
+    align-items: center;
+  }
+  .navigation-custom ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+}
+
+/* ============================================================
+   HERO & INTERACTIVE CHESSBOARD BACKDROP
+   ============================================================ */
+
+.hero-dark-custom {
+  background-color: var(--color-dark);
+  color: var(--color-warm-white);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0.5px solid var(--color-gold-subtle);
+}
+
+/* Vector Chessboard Grid */
+.chessboard-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 1; /* Opaque container so sub-elements can use true alpha contrast */
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-left: 0.5px solid rgba(212, 175, 55, 0.15);
+  border-bottom: 0.5px solid rgba(212, 175, 55, 0.15);
+}
+
+.board-square {
+  border-top: 0.5px solid rgba(212, 175, 55, 0.12);
+  border-right: 0.5px solid rgba(212, 175, 55, 0.12);
+  transition: background-color var(--duration-slow) var(--ease-out-expo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.board-square:hover {
+  background-color: rgba(212, 175, 55, 0.15);
+  transition: none;
+}
+
+.board-square.square-dark {
+  background-color: transparent;
+}
+
+.board-square.square-light {
+  background-color: rgba(212, 175, 55, 0.08);
+}
+
+.board-square.selected {
+  background-color: rgba(166, 41, 45, 0.22) !important;
+  box-shadow: inset 0 0 12px rgba(166, 41, 45, 0.45);
+}
+
+.board-piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              color var(--duration-fast) var(--ease-out-expo),
+              filter var(--duration-fast) var(--ease-out-expo);
+  user-select: none;
+}
+
+/* White side pieces (gold/cream glowing solid) */
+.board-piece.white {
+  color: rgba(250, 248, 244, 0.75);
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.25));
+}
+
+/* Black side pieces (muted dark gold solid) */
+.board-piece.black {
+  color: rgba(212, 175, 55, 0.45);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35));
+}
+
+.board-square:hover .board-piece {
+  transform: scale(1.15) translateY(-2px);
+}
+
+.board-square:hover .board-piece.white {
+  color: rgba(250, 248, 244, 0.95);
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.4));
+}
+
+.board-square:hover .board-piece.black {
+  color: rgba(212, 175, 55, 0.8);
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.3));
+}
+
+.board-square.selected .board-piece {
+  transform: scale(1.1);
+  color: var(--color-warm-white) !important;
+}
+
+/* Chessboard Coordinates (inside board edge squares) */
+.board-coord {
+  position: absolute;
+  font-family: var(--font-accent);
+  font-size: 0.55rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0.5;
+  user-select: none;
+}
+
+.board-coord.file {
+  bottom: 0.15rem;
+  right: 0.3rem;
+  color: var(--color-gold);
+}
+
+.board-coord.rank {
+  top: 0.15rem;
+  left: 0.3rem;
+  color: var(--color-gold);
+}
+
+/* Legal destination indicator for empty squares */
+.board-square.legal-dest::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: rgba(212, 175, 55, 0.35);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Legal destination indicator for occupied squares (captures) */
+.board-square.legal-dest.has-piece::after {
+  content: '';
+  height: 70%;
+  aspect-ratio: 1 / 1;
+  background-color: transparent;
+  border: 2px solid rgba(166, 41, 45, 0.45);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  box-sizing: border-box;
+}
+
+.chess-reset-button-abs {
+  position: absolute;
+  left: -1.5rem;
+  bottom: 1.5rem;
+  transform: translateX(-100%);
+  z-index: 10;
+  background: rgba(26, 20, 16, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--color-gold);
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  transition: all var(--duration-fast) var(--ease-out-expo);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chess-reset-button-abs:hover {
+  background-color: rgba(212, 175, 55, 0.15);
+  border-color: var(--color-gold);
+  color: var(--color-warm-white);
+  transform: translateX(-100%) translateY(-2px);
+}
+
+@media (max-width: 992px) {
+  .chessboard-backdrop {
+    width: 100%;
+    opacity: 0.15; /* Subdued on mobile to prevent overlapping text */
+  }
+  .chess-reset-button-abs {
+    left: 1rem;
+    bottom: 1rem;
+    transform: none;
+    background: rgba(26, 20, 16, 0.95);
+  }
+  .chess-reset-button-abs:hover {
+    transform: translateY(-2px);
+  }
+  .hero-content-wrap {
+    max-width: 100%;
+  }
+}
+
+.hero-content-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: min(48%, 580px);
+}
+
+.hero-content-wrap h1 {
+  color: var(--color-warm-white);
+  margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(250, 248, 244, 0.75);
+  margin-bottom: 2.5rem;
+}
+
+.hero-quick-meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-family: var(--font-accent);
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  margin-bottom: 2.5rem;
+  border-bottom: 0.5px solid var(--color-gold-subtle);
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 576px) {
+  .hero-quick-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .hero-buttons {
+    flex-direction: column;
+  }
+}
+
+/* ============================================================
+   BENTO GLASSMORPHISM GRID
+   ============================================================ */
+
+.bento-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.bento-card {
+  position: relative;
+  background: rgba(250, 248, 244, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid rgba(212, 175, 55, 0.15);
+  padding: 3rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 4px;
+  transition: border-color var(--duration-base) var(--ease-out-expo),
+              box-shadow var(--duration-base) var(--ease-out-expo),
+              transform var(--duration-base) var(--ease-out-expo);
+}
+
+.bento-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 30px rgba(166, 41, 45, 0.05);
+  transform: translateY(-2px);
+}
+
+.bento-card-top {
+  margin-bottom: 2rem;
+}
+
+.bento-card-icon {
+  height: 44px;
+  width: auto;
+  margin-bottom: 1.5rem;
+}
+
+.bento-card h3 {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.bento-card p {
+  font-size: 0.92rem;
+  color: rgba(26, 20, 16, 0.75);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .bento-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* ============================================================
+   VISUAL STEPS SYSTEM
+   ============================================================ */
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.step-card {
+  position: relative;
+  padding: 2.5rem 1.75rem 2rem;
+  border-top: 0.5px solid var(--color-cream-border);
+}
+
+.step-card-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--color-gold);
+  line-height: 1;
+  opacity: 0.2;
+  position: absolute;
+  top: -1.75rem;
+  left: 1.5rem;
+}
+
+.step-card-content h3 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.step-card-content p {
+  font-size: 0.92rem;
+  color: rgba(26, 20, 16, 0.75);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ============================================================
+   INTERAKTIVER SCHACH-PFAD (LEVELS)
+   ============================================================ */
+
+.chess-path-wrap {
+  margin-top: 3rem;
+}
+
+.chess-path-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 3rem;
+  border-bottom: 0.5px solid var(--color-cream-border);
+  padding-bottom: 1rem;
+}
+
+/* The connecting gold line */
+.chess-path-line {
+  position: absolute;
+  bottom: 0.95rem;
+  left: 5%;
+  width: 90%;
+  height: 2px;
+  background-color: var(--color-cream-border);
+  z-index: 1;
+}
+
+.chess-path-line-active {
+  position: absolute;
+  bottom: 0.95rem;
+  left: 5%;
+  height: 2px;
+  background-color: var(--color-gold);
+  z-index: 2;
+  transition: width var(--duration-slow) var(--ease-out-expo);
+}
+
+.chess-path-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  outline: none;
+  position: relative;
+}
+
+.chess-path-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-warm-white);
+  border: 1px solid var(--color-cream-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-base) var(--ease-out-expo),
+              border-color var(--duration-base) var(--ease-out-expo),
+              color var(--duration-base) var(--ease-out-expo),
+              box-shadow var(--duration-base) var(--ease-out-expo);
+}
+
+.chess-path-step:hover .chess-path-icon {
+  transform: translateY(-2px);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.chess-path-step.active .chess-path-icon {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-dark);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.chess-path-label {
+  margin-top: 0.75rem;
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.chess-path-step.active .chess-path-label {
+  color: var(--color-primary);
+}
+
+/* Level Content Box */
+.chess-level-content {
+  background: var(--color-warm-white);
+  border: 0.5px solid var(--color-cream-border);
+  border-left: 3px solid var(--color-gold);
+  padding: 2.5rem;
+  border-radius: 0 4px 4px 0;
+  animation: fadeIn var(--duration-base) var(--ease-out-expo);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chess-level-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  border-bottom: 0.5px solid var(--color-cream-border);
+  padding-bottom: 0.75rem;
+}
+
+.chess-level-header h3 {
+  font-family: var(--font-accent);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.chess-level-badge {
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  background-color: var(--color-gold-subtle);
+  color: var(--color-gold-dark);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.chess-level-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .chess-path-steps {
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
+    gap: 1.5rem;
+  }
+  .chess-path-line, .chess-path-line-active {
+    display: none;
+  }
+  .chess-level-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* ============================================================
+   TACTICAL FAQ AKKORDEON
+   ============================================================ */
+
+.faq-accordion-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.faq-item {
+  border-bottom: 0.5px solid var(--color-cream-border);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.faq-question {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.faq-icon-crown {
+  font-size: 1.25rem;
+  color: var(--color-gold);
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.faq-trigger.open .faq-icon-crown {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-out-expo);
+}
+
+.faq-collapse.open {
+  grid-template-rows: 1fr;
+}
+
+.faq-content {
+  overflow: hidden;
+}
+
+.faq-content p {
+  padding-bottom: 1.5rem;
+  color: rgba(26, 20, 16, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* ============================================================
+   BUTTONS — ROYAL GLINT & SHIFT
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.9rem 2rem;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              background-color var(--duration-fast) var(--ease-out-expo),
+              border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--color-warm-white);
+}
+
+/* Light glint effect for primary CTA */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: glintAnimation 5s infinite var(--ease-out-expo);
+}
+
+@keyframes glintAnimation {
+  0% { left: -50%; }
+  10% { left: 150%; }
+  100% { left: 150%; }
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-dark);
+  padding: 0.8rem 1.8rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-gold-subtle);
+  border-color: var(--color-gold);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid rgba(250, 248, 244, 0.3);
+  color: var(--color-warm-white);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-gold);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* ============================================================
+   SCROLL-REVEAL — SPRINGER-ZUG MASKING
+   ============================================================ */
+
+.reveal-element {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--duration-slow) var(--ease-out-expo),
+              transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.reveal-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Springer-Zug Clip-Path Reveal */
+.springer-reveal {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 1s var(--ease-out-expo);
+}
+
+.springer-reveal.visible {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.reveal-image-wrapper {
+  overflow: hidden;
+  border-left: 2px solid var(--color-gold);
+  position: relative;
+}
+
+.reveal-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.06);
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.reveal-image-wrapper.visible img {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-element, .springer-reveal, .reveal-image-wrapper img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   CONTACT FORM & FLOATING LABELS
+   ============================================================ */
+
+.contact-form-premium {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.form-group-floating {
+  position: relative;
+}
+
+.form-input-floating {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-cream-border);
+  padding: 0.6rem 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.form-input-floating:focus {
+  border-color: var(--color-primary);
+}
+
+.form-label-floating {
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  transition: transform var(--duration-fast) var(--ease-out-expo),
+              font-size var(--duration-fast) var(--ease-out-expo),
+              color var(--duration-fast) var(--ease-out-expo);
+}
+
+/* When input is focused or not empty, float the label */
+.form-input-floating:focus ~ .form-label-floating,
+.form-input-floating:not(:placeholder-shown) ~ .form-label-floating {
+  transform: translateY(-1.4rem);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.site-footer-custom {
+  background-color: var(--color-dark);
+  color: var(--color-warm-white);
+  padding: 5rem 0 3rem;
+  border-top: 0.5px solid var(--color-gold-subtle);
+  font-size: 0.9rem;
+}
+
+.footer-custom-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.footer-top-custom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-brand-custom {
+  max-width: 320px;
+}
+
+.footer-brand-custom h3 {
+  font-family: var(--font-accent);
+  color: var(--color-gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand-custom p {
+  color: rgba(250, 248, 244, 0.6);
+  line-height: 1.6;
+}
+
+.footer-links-column-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links-column-custom h4 {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+}
+
+.footer-links-column-custom ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links-column-custom ul li a {
+  color: rgba(250, 248, 244, 0.7);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.footer-links-column-custom ul li a:hover {
+  color: var(--color-warm-white);
+}
+
+.footer-bottom-custom {
+  border-top: 0.5px solid rgba(212, 175, 55, 0.1);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(250, 248, 244, 0.45);
+}
+
+@media (max-width: 768px) {
+  .footer-top-custom {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .footer-bottom-custom {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   ASSETS, DOWNLOADS, INFO ROWS & MISC
+   ============================================================ */
+
+.content-image {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.editorial-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--color-primary);
+  border-left: 2px solid var(--color-gold);
+  padding-left: 2rem;
+  margin: 1.5rem 0;
+}
+
+.editorial-quote-author {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-subtle);
+  margin-top: 1rem;
+  display: block;
+}
+
+/* Numbered Grid Items */
+.numbered-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3.5rem 2.5rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+  .numbered-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+.numbered-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.numbered-num {
+  font-family: var(--font-accent);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.numbered-content h3 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-dark);
+}
+
+.numbered-content p {
+  font-size: 0.92rem;
+  color: rgba(26, 20, 16, 0.75);
+  line-height: 1.6;
+}
+
+/* Detail Table */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.detail-row {
+  display: flex;
+  border-bottom: 0.5px solid var(--color-cream-border);
+  padding: 1.2rem 0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  width: 30%;
+  font-family: var(--font-accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-gold);
+}
+
+.detail-value {
+  width: 70%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-dark);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .detail-row {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .detail-label, .detail-value {
+    width: 100%;
+  }
+}
+
+/* Impressum & Legal Page layouts */
+.page-hero {
+  background-color: var(--color-dark);
+  color: var(--color-warm-white);
+  padding: 5rem 0;
+  border-bottom: 0.5px solid var(--color-gold-subtle);
+}
+
+.page-hero h1 {
+  color: var(--color-warm-white);
+  margin-top: 0.5rem;
+}
+
+.page-wrapper {
+  background-color: var(--color-warm-white);
+  padding: 6rem 0;
+}
+
+.legal-page section {
+  margin-bottom: 3.5rem;
+}
+
+.legal-page section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.legal-page p {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  color: rgba(26, 20, 16, 0.8);
+}
+
+.legal-page ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.legal-page ul li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: rgba(26, 20, 16, 0.8);
+}
+
+/* Map frame coordinates */
+.map-frame-wrap {
+  position: relative;
+  padding: 1.5rem;
+  border: 0.5px solid var(--color-gold-subtle);
+  background-color: var(--color-warm-white);
+  margin-top: 1.5rem;
+}
+
+.map-coord-tl { top: 0.35rem; left: 0.5rem; position: absolute; font-family: var(--font-accent); font-size: 0.55rem; color: var(--color-gold); }
+.map-coord-tr { top: 0.35rem; right: 0.5rem; position: absolute; font-family: var(--font-accent); font-size: 0.55rem; color: var(--color-gold); }
+.map-coord-bl { bottom: 0.35rem; left: 0.5rem; position: absolute; font-family: var(--font-accent); font-size: 0.55rem; color: var(--color-gold); }
+.map-coord-br { bottom: 0.35rem; right: 0.5rem; position: absolute; font-family: var(--font-accent); font-size: 0.55rem; color: var(--color-gold); }
