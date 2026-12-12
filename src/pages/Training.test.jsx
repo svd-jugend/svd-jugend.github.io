@@ -52,3 +52,20 @@ test('Stufenwechsel wird angesagt (aria-live)', () => {
   const heading = screen.getByRole('heading', { level: 3, name: 'Stufe 1: Bauer (Grundlagen)' });
   expect(heading.closest('[aria-live="polite"]')).not.toBeNull();
 });
+
+test('Kosten stehen in der Übersicht: Probetraining kostenlos, danach 45 € im Jahr', () => {
+  const { container } = renderTraining();
+  const row = [...container.querySelectorAll('.detail-row')].find(
+    (r) => r.querySelector('.detail-label')?.textContent === 'Kosten'
+  );
+  expect(row).toBeDefined();
+  expect(row).toHaveTextContent('Probetraining kostenlos');
+  expect(row).toHaveTextContent('45 € im Jahr');
+});
+
+test('Elternfrage zu den Kosten', async () => {
+  renderTraining();
+  const q = screen.getByRole('button', { name: 'Was kostet die Mitgliedschaft?' });
+  await userEvent.click(q);
+  expect(document.getElementById(q.getAttribute('aria-controls'))).toHaveTextContent('45 € im Jahr');
+});

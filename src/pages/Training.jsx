@@ -64,6 +64,10 @@ function Training() {
       answer: 'Nein, überhaupt nicht. In unserer Stufe 1 (Bauer) fangen wir komplett bei null an. Wir erklären jede Figur einzeln und spielerisch. Kinder, die bereits die Regeln beherrschen, steigen direkt in Stufe 2 oder 3 ein.',
     },
     {
+      question: 'Was kostet die Mitgliedschaft?',
+      answer: 'Das Probetraining ist kostenlos, du kannst also in Ruhe ausprobieren, ob es Spaß macht. Wer danach dabeibleiben möchte, wird Mitglied im SV Dettingen/Erms e.V. Der Mitgliedsbeitrag beträgt 45 € im Jahr.',
+    },
+    {
       question: 'Wie läuft eine Schnupperstunde ab?',
       answer: 'Das Kind schaut einfach unverbindlich beim Freitags-Training vorbei. Wir setzen uns gemeinsam an ein Brett, testen den aktuellen Wissensstand aus und integrieren das Kind spielerisch in die passende Partnergruppe. Eltern dürfen gerne zuschauen.',
     },
@@ -118,6 +122,12 @@ function Training() {
                     <div className="detail-label">Ort</div>
                     <div className="detail-value">
                       <strong>Altes Rathaus</strong>, Hülbener Straße 1, 72581 Dettingen/Erms (Vereinsheim des SV Dettingen/Erms e.V.)
+                    </div>
+                  </div>
+                  <div className="detail-row">
+                    <div className="detail-label">Kosten</div>
+                    <div className="detail-value">
+                      Probetraining kostenlos, danach Mitgliedsbeitrag von <strong className="nowrap">45 € im Jahr</strong>
                     </div>
                   </div>
                   <div className="detail-row">
