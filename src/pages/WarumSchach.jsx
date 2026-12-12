@@ -1,5 +1,5 @@
 import React from 'react';
-import SchachInfografik from '../../assets/SchachInfografik.png';
+import SchachInfografik from '../../assets/SchachInfografik.webp';
 import brochurePdf from '../../assets/downloads/SchachMachtSchlau.pdf';
 import { useReveal } from '../hooks/useReveal';
 
@@ -13,7 +13,7 @@ function WarumSchach() {
     <>
       <div className="page-hero">
         <div className="container">
-          <p className="eyebrow" style={{ color: 'var(--color-gold)' }}>Das königliche Spiel</p>
+          <p className="eyebrow">Das königliche Spiel</p>
           <h1>Warum Schach?</h1>
         </div>
       </div>
@@ -26,15 +26,15 @@ function WarumSchach() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Mehr als nur ein Spiel</h2>
-                <div className="gold-divider" />
+                <div className="section-rule" />
               </div>
               <div className="grid-right">
-                <p style={{ fontSize: '1.15rem', lineHeight: '1.8', color: 'var(--color-dark)' }}>
+                <p className="lead">
                   Schach ist eine faszinierende Mischung aus Sport, Wissenschaft und Kunst. 
                   Es schult den Verstand, fordert die Kreativität und hat zahlreiche wissenschaftlich nachgewiesene 
                   Vorteile für die Entwicklung von Kindern und Jugendlichen.
                 </p>
-                <p style={{ marginTop: '1rem', color: 'rgba(26, 20, 16, 0.75)' }}>
+                <p>
                   Beim SV Dettingen/Erms legen wir Wert darauf, diese Eigenschaften spielerisch, 
                   strukturiert und mit hohem gemeinschaftlichem Spaßfaktor zu vermitteln.
                 </p>
@@ -49,8 +49,8 @@ function WarumSchach() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Auf einen Blick</h2>
-                <div className="gold-divider" />
-                <p className="eyebrow" style={{ marginTop: '0.5rem' }}>Infografik</p>
+                <div className="section-rule" />
+                <p className="eyebrow">Infografik</p>
               </div>
               <div className="grid-right">
                 <div className="reveal-image-wrapper springer-reveal reveal-element" ref={useReveal()}>
@@ -58,6 +58,10 @@ function WarumSchach() {
                     src={SchachInfografik}
                     alt="Infografik: Vorteile des Schachspiels für Kinder und Jugendliche"
                     className="content-image"
+                    width="1130"
+                    height="753"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -71,11 +75,11 @@ function WarumSchach() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Was Schach bewirkt</h2>
-                <div className="gold-divider" />
-                <p className="eyebrow" style={{ marginTop: '0.5rem' }}>Eigenschaften</p>
+                <div className="section-rule" />
+                <p className="eyebrow">Eigenschaften</p>
               </div>
               <div className="grid-right">
-                <div className="numbered-grid" style={{ marginTop: '0' }}>
+                <div className="numbered-grid">
                   
                   <div className="numbered-item">
                     <div className="numbered-num">01</div>
@@ -91,7 +95,7 @@ function WarumSchach() {
                   <div className="numbered-item">
                     <div className="numbered-num">02</div>
                     <div className="numbered-content">
-                      <h3>Problemlösungskompetenz</h3>
+                      <h3>Problem&shy;lösungs&shy;kompetenz</h3>
                       <p>
                         Jede Stellung ist ein komplexes Rätsel. Das Erkennen von Mustern und das 
                         Suchen nach kreativen Lösungen schulen das logische Denken.
@@ -121,7 +125,7 @@ function WarumSchach() {
                     </div>
                   </div>
 
-                  <div className="numbered-item" style={{ gridColumn: 'span 2' }}>
+                  <div className="numbered-item numbered-item--wide">
                     <div className="numbered-num">05</div>
                     <div className="numbered-content">
                       <h3>Sozialer Zusammenhalt</h3>
@@ -144,10 +148,10 @@ function WarumSchach() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Broschüre</h2>
-                <div className="gold-divider" />
+                <div className="section-rule" />
               </div>
               <div className="grid-right">
-                <p style={{ marginBottom: '1.5rem', color: 'rgba(26, 20, 16, 0.75)' }}>
+                <p>
                   Der Deutsche Schachbund fasst die wissenschaftlichen Vorteile von Schach für Schule, 
                   Entwicklung und Charakter in der offiziellen Broschüre „Schach macht schlau“ zusammen. 
                   Lade dir das PDF hier direkt herunter:

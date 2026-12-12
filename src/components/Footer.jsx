@@ -1,50 +1,29 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+// verkleinerte Kopie (208 px) von logo.png; angezeigt wird es mit 48–68 px
+import logo from '../../assets/logo-208.png';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="site-footer-custom">
-      <div className="container">
-        <div className="footer-custom-content">
-          
-          <div className="footer-top-custom">
-            {/* Brand Column */}
-            <div className="footer-brand-custom">
-              <h3>SV Dettingen/Erms</h3>
-              <p style={{ fontSize: '0.85rem', color: 'rgba(250, 248, 244, 0.6)', marginTop: '0.5rem' }}>
-                Jugendschachabteilung — Logik, Konzentration und starke Gemeinschaft im Alten Rathaus.
-              </p>
-            </div>
-
-            {/* Quick Links Column */}
-            <div className="footer-links-column-custom">
-              <h4>RECHTLICHES</h4>
-              <ul>
-                <li><Link to="/impressum">Impressum</Link></li>
-                <li><Link to="/datenschutz">Datenschutzerklärung</Link></li>
-              </ul>
-            </div>
-
-            {/* Quick Info Column */}
-            <div className="footer-links-column-custom">
-              <h4>TRAINING</h4>
-              <p style={{ fontSize: '0.85rem', color: 'rgba(250, 248, 244, 0.6)' }}>
-                Freitags 18:00 – 19:30 Uhr<br />
-                Altes Rathaus, Dettingen
-              </p>
-            </div>
-          </div>
-
-          {/* Bottom Bar */}
-          <div className="footer-bottom-custom">
-            <span style={{ fontSize: '0.75rem' }}>
-              &copy; {currentYear} SV Dettingen/Erms e.V. Jugendabteilung Schach. Alle Rechte vorbehalten.
-            </span>
-          </div>
-
-        </div>
+    <footer className="site-footer">
+      <div className="container site-footer-inner">
+        <Link
+          to="/"
+          className="logo-badge logo-badge--small"
+          aria-label="Startseite – Schachverein Dettingen/Erms e.V."
+        >
+          <img src={logo} alt="Logo Schachverein Dettingen/Erms e.V." width="48" height="48" loading="lazy" />
+        </Link>
+        <nav aria-label="Weitere Seiten" className="footer-links">
+          <Link to="/kontakt">Kontakt</Link>
+          <Link to="/impressum">Impressum</Link>
+          <Link to="/datenschutz">Datenschutz</Link>
+        </nav>
+        <p className="footer-copy">
+          &copy; {currentYear} Schachverein Dettingen/Erms e.V.
+        </p>
       </div>
     </footer>
   );

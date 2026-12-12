@@ -18,34 +18,27 @@ function Impressum() {
           <p>
             <strong>SV Dettingen/Erms e.V.</strong><br />
             Jugendabteilung Schach<br />
-            [Straße Hausnummer des Vereins]<br />
-            [PLZ Ort des Vereins]
+            Lessingweg 3<br />
+            72581 Dettingen/Erms
           </p>
 
           <dl>
             <dt>Vertreten durch (Vorstand des Hauptvereins):</dt>
-            <dd>[Max Mustermann - 1. Vorsitzender]</dd>
+            <dd>Phillip Schmid (1. Vorsitzender)</dd>
 
             <dt>Ansprechpartner Jugendabteilung Schach:</dt>
             <dd>Tim Winterstein (Jugendleiter)</dd>
 
             <dt>Kontakt (Jugendabteilung):</dt>
-            <dd>E-Mail: <a href="mailto:svd.jugendschach@gmail.com">svd.jugendschach@gmail.com</a></dd>
+            <dd>E-Mail: <a href="mailto:jugend@schach-dettingen.de">jugend@schach-dettingen.de</a></dd>
 
             <dt>Kontakt (Hauptverein):</dt>
-            <dd>Telefon: [Telefon Hauptverein]</dd>
-            <dd>Fax: [Fax Hauptverein, falls vorhanden]</dd>
-            <dd>E-Mail: [E-Mail Hauptverein]</dd>
+            <dd>E-Mail: <a href="mailto:info@schach-dettingen.de">info@schach-dettingen.de</a></dd>
 
             <dt>Registereintrag:</dt>
             <dd>Eintragung im Vereinsregister</dd>
-            <dd>Registergericht: [Amtsgericht Musterstadt]</dd>
-            <dd>Registernummer: [VR 12345]</dd>
-
-            <dt>Umsatzsteuer-ID:</dt>
-            <dd>
-              <em>Hinweis: Klären, ob für Ihren Verein eine USt-IdNr. erforderlich ist. Oft bei gemeinnützigen Vereinen nicht der Fall. Falls nicht, diesen Punkt weglassen oder "Nicht vorhanden" schreiben.</em>
-            </dd>
+            <dd>Registergericht: Amtsgericht Stuttgart</dd>
+            <dd>Registernummer: VR 360520</dd>
           </dl>
         </section>
 
@@ -53,8 +46,9 @@ function Impressum() {
           <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</h2>
           <p>
             Tim Winterstein<br />
-            [Anschrift Tim Winterstein, ODER: c/o SV Dettingen/Erms e.V., Vereinsanschrift]<br />
-            [PLZ Ort]
+            c/o SV Dettingen/Erms e.V.<br />
+            Lessingweg 3<br />
+            72581 Dettingen an der Erms
           </p>
         </section>
 
@@ -63,7 +57,7 @@ function Impressum() {
 
           <p><strong className="sub-heading">Haftung für Inhalte</strong></p>
           <p>
-            Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung is jedoch erst ab dem Zeitpunkt einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+            Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
           </p>
 
           <p><strong className="sub-heading">Haftung für Links</strong></p>
@@ -78,12 +72,9 @@ function Impressum() {
         </section>
 
         <section>
-          <h2>Hinweis zur Online-Streitbeilegung</h2>
+          <h2>Bildnachweis Schachfiguren</h2>
           <p>
-            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, die Sie unter <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a> finden. Unsere E-Mail-Adresse finden Sie oben im Impressum bzw. bei den Kontaktdaten.
-          </p>
-          <p>
-            Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit. <em>(Diese Formulierung ist üblich, bitte für euren Verein prüfen.)</em>
+            Die Schachfiguren auf dieser Website sind der Figurensatz „Merida“ von Armando Hernandez Marroquin, übernommen aus dem Open-Source-Projekt Lichess (<a href="https://github.com/lichess-org/lila">github.com/lichess-org/lila</a>). Sie stehen unter der GNU General Public License, Version 2 oder später (<a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPLv2+</a>).
           </p>
         </section>
 

@@ -1,0 +1,92 @@
+/* Impressum und Datenschutz mit Lesebreite */
+
+.legal-page #impressum-content,
+.legal-page #datenschutz-content {
+  max-width: 70ch;
+}
+.legal-page h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.2rem);
+  letter-spacing: -0.02em;
+  margin: 3rem 0 1rem;
+}
+.legal-page h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 2rem 0 .75rem;
+}
+.legal-page p,
+.legal-page li,
+.legal-page dd {
+  color: var(--text);
+}
+.legal-page ul,
+.legal-page ol {
+  padding-left: 1.4rem;
+}
+.legal-page li + li {
+  margin-top: .5rem;
+}
+.legal-page .sub-heading {
+  color: var(--text-strong);
+}
+
+/* Definitionslisten */
+.legal-page dl {
+  margin: 1.5rem 0 0;
+}
+.legal-page dt {
+  margin-top: 1.5rem;
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.legal-page dd {
+  margin: .4rem 0 0;
+}
+
+/* Links */
+.legal-page a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.legal-page a:hover {
+  color: var(--text-strong);
+}
+
+/* Inhaltsverzeichnis */
+.legal-page .index {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+}
+.legal-page .index li + li {
+  margin-top: .4rem;
+}
+@media (min-width: 900px) {
+  .legal-page .index {
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .legal-page .index li {
+    break-inside: avoid;
+  }
+}
+
+/* Quellenzeilen */
+.legal-page .seal,
+.legal-page .generator-hinweis {
+  margin-top: 3rem;
+  color: var(--muted-2);
+  font-size: .95rem;
+}
+.legal-page .seal a,
+.legal-page .generator-hinweis a {
+  color: inherit;
+}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../hooks/useReveal';
+import { pieceSrc } from '../components/pieces';
 
 function Training() {
   const s1 = useReveal();
@@ -15,35 +16,35 @@ function Training() {
 
   const levels = [
     {
-      icon: '♟',
+      piece: 'p',
       title: 'Stufe 1: Bauer (Grundlagen)',
       badge: 'ANFÄNGER',
       description: 'Wir erlernen die Schachregeln systematisch von Grund auf. Von den Gangarten der Figuren über Sonderregeln (Rochade, en passant) bis hin zu einfachen Mattmustern. Das Ziel ist die Spielfähigkeit.',
       focus: 'Spielfähigkeit, Brettgeometrie, einfache Mattbilder',
     },
     {
-      icon: '♞',
+      piece: 'n',
       title: 'Stufe 2: Springer (Erste Taktiken)',
       badge: 'FORTGESCHRITTEN I',
       description: 'Hier steigen wir tiefer ein: Fesselungen, Doppelangriffe (Gabeln), Abzugsschach und Spießmotive stehen im Mittelpunkt. Das selbstständige Lösen von Taktikrätseln beginnt hier.',
       focus: 'Mittelspiel-Taktik, Gabelangriffe, Fesselungen',
     },
     {
-      icon: '♜',
+      piece: 'r',
       title: 'Stufe 3: Turm (Eröffnung & Endspiel)',
       badge: 'FORTGESCHRITTEN II',
       description: 'Wir analysieren klassische Eröffnungskonzepte (z.B. das Zentrumsspiel) und widmen uns den Gesetzmäßigkeiten elementarer Endspiele (Bauernstrukturen und Turmendspiele).',
       focus: 'Eröffnungstheorie, Bauernstrukturen, Endspielpraxis',
     },
     {
-      icon: '♛',
+      piece: 'q',
       title: 'Stufe 4: Dame (Turniervorbereitung)',
       badge: 'WETTKAMPF I',
       description: 'Vorbereitung auf das Spielen unter Turnierbedingungen: Umgang mit der Schachuhr, Mitschreiben der Züge (Notation) und die Entwicklung mittelfristiger strategischer Pläne.',
       focus: 'Partienotation, Schachuhr-Handling, Strategie',
     },
     {
-      icon: '♚',
+      piece: 'k',
       title: 'Stufe 5: König (Turnierspieler)',
       badge: 'WETTKAMPF II',
       description: 'Teilnahme an offiziellen Vereinsmeisterschaften und Verbandsspielen. Individuelle Analyse der eigenen Partien zur Identifikation von Stärken und Verbesserungspotenzialen.',
@@ -78,8 +79,8 @@ function Training() {
     <>
       <div className="page-hero">
         <div className="container">
-          <p className="eyebrow" style={{ color: 'var(--color-gold)' }}>Ausbildung &amp; Zeiten</p>
-          <h1>Trainingszeiten &amp; Ort</h1>
+          <p className="eyebrow">Ausbildung &amp; Zeiten</p>
+          <h1>Trainings&shy;zeiten &amp; Ort</h1>
         </div>
       </div>
 
@@ -90,11 +91,11 @@ function Training() {
           <section id="wann-und-wo" className="content-section reveal-element" ref={s1}>
             <div className="editorial-grid">
               <div className="grid-left">
-                <h2>Trainingsdaten</h2>
-                <div className="gold-divider" />
+                <h2>Trainings&shy;daten</h2>
+                <div className="section-rule" />
               </div>
               <div className="grid-right">
-                <p style={{ marginBottom: '1.5rem', fontSize: '1.05rem', color: 'rgba(26, 20, 16, 0.75)' }}>
+                <p className="section-lead">
                   Unser Jugendtraining findet wöchentlich statt und ist der ideale Ort, um in die Welt des Schachs einzusteigen oder deine Fähigkeiten zu vertiefen.
                 </p>
 
@@ -102,7 +103,7 @@ function Training() {
                   <div className="detail-row">
                     <div className="detail-label">Uhrzeit</div>
                     <div className="detail-value">
-                      <strong>Freitags</strong>, 18:00 – 19:30 Uhr (außer in den Schulferien)
+                      <strong>Freitags</strong>, <span className="nowrap">18:00 – 19:30 Uhr</span> (außer in den Schulferien)
                     </div>
                   </div>
                   <div className="detail-row">
@@ -121,7 +122,7 @@ function Training() {
                     <div className="detail-label">Probetraining</div>
                     <div className="detail-value">
                       Ein Schnuppertraining ist <strong>jederzeit kostenlos</strong> möglich! Komm einfach freitags vorbei oder melde dich kurz über das{' '}
-                      <Link to="/kontakt" style={{ color: 'var(--color-primary)', fontWeight: '600', textDecoration: 'none' }}>
+                      <Link to="/kontakt">
                         Kontaktformular
                       </Link> an.
                     </div>
@@ -138,11 +139,11 @@ function Training() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Der Schach-Pfad</h2>
-                <div className="gold-divider" />
-                <p className="eyebrow" style={{ marginTop: '0.5rem' }}>Lernstufen</p>
+                <div className="section-rule" />
+                <p className="eyebrow">Lernstufen</p>
               </div>
               <div className="grid-right">
-                <p style={{ marginBottom: '2.5rem', color: 'rgba(26, 20, 16, 0.75)' }}>
+                <p className="section-lead">
                   Unser Ausbildungssystem orientiert sich an fünf aufeinander aufbauenden Entwicklungsstufen. Klicke auf die jeweilige Figur, um Details zur Stufe anzuzeigen:
                 </p>
 
@@ -158,33 +159,36 @@ function Training() {
                     {levels.map((lvl, index) => (
                       <button
                         key={index}
+                        type="button"
+                        aria-pressed={activeLevel === index}
                         className={`chess-path-step ${activeLevel === index ? 'active' : ''}`}
                         onClick={() => setActiveLevel(index)}
+                        aria-controls="chess-level-content"
                         aria-label={`Schach-Stufe ${lvl.title} anzeigen`}
                       >
-                        <div className="chess-path-icon">{lvl.icon}</div>
+                        <div className="chess-path-icon"><img src={pieceSrc('w', lvl.piece)} alt="" width="44" height="44" /></div>
                         <span className="chess-path-label">{lvl.title.split(' ')[2]}</span>
                       </button>
                     ))}
                   </div>
 
                   {/* Level Details Box */}
-                  <div className="chess-level-content">
-                    <div className="chess-level-header">
+                  <div className="chess-level-content" id="chess-level-content">
+                    <div className="chess-level-header" aria-live="polite">
                       <h3>{levels[activeLevel].title}</h3>
                       <span className="chess-level-badge">{levels[activeLevel].badge}</span>
                     </div>
 
                     <div className="chess-level-grid">
                       <div>
-                        <h4 style={{ fontSize: '0.75rem', fontFamily: 'var(--font-accent)', color: 'var(--color-gold)', marginBottom: '0.5rem' }}>AUSBILDUNGSINHALTE</h4>
-                        <p style={{ fontSize: '0.95rem', lineHeight: '1.6', color: 'rgba(26, 20, 16, 0.8)' }}>
+                        <h4 className="level-label">AUSBILDUNGSINHALTE</h4>
+                        <p>
                           {levels[activeLevel].description}
                         </p>
                       </div>
                       <div>
-                        <h4 style={{ fontSize: '0.75rem', fontFamily: 'var(--font-accent)', color: 'var(--color-gold)', marginBottom: '0.5rem' }}>FOKUS-THEMEN</h4>
-                        <p style={{ fontSize: '0.95rem', fontWeight: '600', color: 'var(--color-dark)' }}>
+                        <h4 className="level-label">FOKUS-THEMEN</h4>
+                        <p className="level-focus">
                           {levels[activeLevel].focus}
                         </p>
                       </div>
@@ -203,11 +207,11 @@ function Training() {
             <div className="editorial-grid">
               <div className="grid-left">
                 <h2>Häufige Fragen</h2>
-                <div className="gold-divider" />
-                <p className="eyebrow" style={{ marginTop: '0.5rem' }}>Eltern-Info</p>
+                <div className="section-rule" />
+                <p className="eyebrow">Eltern-Info</p>
               </div>
               <div className="grid-right">
-                <p style={{ marginBottom: '1.5rem', color: 'rgba(26, 20, 16, 0.75)' }}>
+                <p className="section-lead">
                   Antworten auf die häufigsten Fragen rund um den Einstieg in unsere Schachjugend:
                 </p>
 
@@ -215,14 +219,21 @@ function Training() {
                   {faqs.map((faq, index) => (
                     <div key={index} className="faq-item">
                       <button
+                        type="button"
                         className={`faq-trigger ${openFaq === index ? 'open' : ''}`}
                         onClick={() => toggleFaq(index)}
                         aria-expanded={openFaq === index}
+                        aria-controls={`faq-answer-${index}`}
                       >
                         <span className="faq-question">{faq.question}</span>
-                        <span className="faq-icon-crown">♛</span>
+                        <svg className="faq-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+                          <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                        </svg>
                       </button>
-                      <div className={`faq-collapse ${openFaq === index ? 'open' : ''}`}>
+                      <div
+                        id={`faq-answer-${index}`}
+                        className={`faq-collapse ${openFaq === index ? 'open' : ''}`}
+                      >
                         <div className="faq-content">
                           <p>{faq.answer}</p>
                         </div>

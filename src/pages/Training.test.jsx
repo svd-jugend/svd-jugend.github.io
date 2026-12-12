@@ -1,0 +1,54 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import Training from './Training';
+
+const future = { v7_startTransition: true, v7_relativeSplatPath: true };
+
+function renderTraining() {
+  return render(
+    <MemoryRouter future={future}>
+      <Training />
+    </MemoryRouter>
+  );
+}
+
+test('Schach-Pfad zeigt Stufe 1 und wechselt per Klick', async () => {
+  renderTraining();
+  expect(screen.getByRole('heading', { level: 3, name: 'Stufe 1: Bauer (Grundlagen)' })).toBeInTheDocument();
+  await userEvent.click(
+    screen.getByRole('button', { name: 'Schach-Stufe Stufe 3: Turm (Eröffnung & Endspiel) anzeigen' })
+  );
+  expect(screen.getByRole('heading', { level: 3, name: 'Stufe 3: Turm (Eröffnung & Endspiel)' })).toBeInTheDocument();
+});
+
+test('Stufen-Icons sind Merida-Bilder', () => {
+  const { container } = renderTraining();
+  const imgs = container.querySelectorAll('.chess-path-icon img');
+  expect(imgs).toHaveLength(5);
+  ['wP', 'wN', 'wR', 'wQ', 'wK'].forEach((p, i) => {
+    expect(imgs[i].getAttribute('src')).toContain(p);
+  });
+});
+
+test('FAQ klappt auf', async () => {
+  renderTraining();
+  const first = screen.getByRole('button', { name: /Ab welchem Alter/ });
+  expect(first).toHaveAttribute('aria-expanded', 'false');
+  await userEvent.click(first);
+  expect(first).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('FAQ-Knopf steuert seine Antwort (aria-controls)', () => {
+  renderTraining();
+  const first = screen.getByRole('button', { name: /Ab welchem Alter/ });
+  const panel = document.getElementById(first.getAttribute('aria-controls'));
+  expect(panel).not.toBeNull();
+  expect(panel).toHaveTextContent(/ab ca\. 6 bis 7 Jahren/);
+});
+
+test('Stufenwechsel wird angesagt (aria-live)', () => {
+  renderTraining();
+  const heading = screen.getByRole('heading', { level: 3, name: 'Stufe 1: Bauer (Grundlagen)' });
+  expect(heading.closest('[aria-live="polite"]')).not.toBeNull();
+});

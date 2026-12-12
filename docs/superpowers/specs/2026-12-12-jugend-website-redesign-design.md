@@ -16,7 +16,7 @@ Ziel: Die Seite soll **jünger und frischer** wirken und auf großen Bildschirme
 - Das spielbare Schachbrett bleibt, mit Merida-Figuren und neuen Feldfarben.
 
 **Nicht-Ziele**
-- Keine inhaltlichen Umbauten der Unterseiten und keine neuen Funktionen.
+- Keine inhaltlichen Umbauten der Unterseiten und keine neuen Funktionen. Einzige inhaltliche Änderung: Auf der Startseite entfallen Steinitz-Zitat und die Teaser „Über uns“ / „Was wir bieten“, und die Hero-Überschrift ist neu (siehe 5.4).
 - Kein Wechsel des Frameworks: kein Next.js, kein Tailwind, kein shadcn/ui. Es bleibt bei Vite, React, React Router und eigenem CSS.
 
 **Anti-Ziele** (gilt als Fehlschlag, auch wenn es technisch funktioniert)
@@ -75,12 +75,12 @@ Hintergrund-Atmosphäre: zwei sehr dezente radiale Verläufe, Limette oben recht
 - Kein Text unter 14 px. Die alten 0.55–0.72rem-Labels und die Kartenkoordinaten verschwinden oder werden vergrößert.
 
 ### 5.4 Startseite (Reihenfolge wie im Entwurf)
-1. **Navigation:** Logo/Wortmarke links (siehe offene Punkte), rechts Start, Training, Über uns, Warum Schach? und „Kontakt“ als Lime-Outline-Pill. Die aktive Seite ist lime.
+1. **Navigation:** links das **bestehende Vereinslogo** (`assets/logo.png`), keine Wortmarke. Weil das Logo graue Elemente auf transparentem Grund hat, sitzt es auf einer kleinen weißen, abgerundeten Fläche (Entscheidung des Entwerfers, damit es auf Nachtblau lesbar bleibt). Rechts Start, Training, Über uns, Warum Schach? und „Kontakt“ als Lime-Outline-Pill. Die aktive Seite ist lime.
 2. **Hero, zweispaltig:**
    - links Eyebrow „JUGENDSCHACH · SV DETTINGEN/ERMS“ (Koralle), darunter die H1 „Dein Zug**.** Freitags um 18 Uhr**.**“ (erster Punkt lime, zweiter koralle)
    - darunter der Text „Schön, dass du hier bist! Lerne Schach von Grund auf, finde Freunde und spiel in unseren Jugendmannschaften – für alle von 6 bis 18.“
    - Buttons „Probetraining →“ (primär: lime, Text in Nachtblau, Radius 1rem, führt zu `/training`) und „Anfahrt“ (sekundär: halbtransparent mit heller Linie, führt zu `/kontakt`)
-   - rechts das **spielbare Brett** (5.5), darunter „Nach 1. e4 e5 2. Sf3 – probier selbst einen Zug!“
+   - rechts das **spielbare Brett** (5.5), darunter „Probier selbst einen Zug!“
 3. **Info-Leiste mit 3 Boxen:** WANN „Freitags 18:00 – 19:30“ (außer in den Schulferien) · WO „Altes Rathaus 1, Dettingen/Erms“ · WER „Alle von 6 bis 18“ (diese Box in Koralle mit nachtblauem Text, die beiden anderen auf `--surface`).
 4. **„In 3 Zügen dabei“:** drei Spalten mit 3 px Linie oben. Die Züge stehen als große Zahlen in Unbounded:
    - **e4** in Lime: Vorbeikommen
@@ -89,14 +89,14 @@ Hintergrund-Atmosphäre: zwei sehr dezente radiale Verläufe, Limette oben recht
 
    Die Linie hat jeweils dieselbe Farbe wie der Zug.
 5. **WhatsApp-Box** auf `--surface`: Eyebrow „WHATSAPP“, H2 „Nichts mehr verpassen.“ und ein Satz Text. Rechts zwei QR-Codes auf weißem Grund (`assets/qr-jugendschach.png`, `assets/qr-schachkurse.png`) mit den Beschriftungen **„Jugendschach“** und **„Schach-Kurse“**, beide als Links zu den bestehenden Kanälen.
-6. **Footer:** Wortmarke, Links zu Kontakt, Impressum und Datenschutz, „© 2026 Schachverein Dettingen/Erms e.V.“ Die Jahreszahl bleibt dynamisch.
+6. **Footer:** Vereinslogo (klein, auf weißer Fläche), Links zu Kontakt, Impressum und Datenschutz, „© 2026 Schachverein Dettingen/Erms e.V.“ Die Jahreszahl bleibt dynamisch.
 
 ### 5.5 Schachbrett
 - Figurensatz **Merida** (SVG)
 - **Helle Felder hellgrün `#D3EBA6`, dunkle Felder blau `#5E73B8`**
 - Letzter Zug hervorgehoben: helles Feld `#F2F9B0`, dunkles Feld `#9DB8E8`
 - Rahmen `--surface`, Innenabstand .75rem, Radius 1.25rem, weicher dunkler Schatten. Das Brett ist **nicht** gedreht.
-- Startstellung: **nach 1. e4 e5 2. Sf3**, der letzte Zug g1–f3 ist markiert, damit Brett und „3 Züge“ zusammenpassen. Die bestehende Spiellogik (chess.js, Klick zum Ziehen, Zurücksetzen) bleibt. Beim Zurücksetzen wird wieder diese Stellung geladen (Entscheidung des Entwerfers, siehe 7).
+- Das Brett startet **immer in der Grundstellung**, und „Brett zurücksetzen“ führt **immer zur Grundstellung** (vom Nutzer bestätigt). Die Hervorhebung zeigt nur den jeweils letzten gespielten Zug. Die bestehende Spiellogik (chess.js, Klick zum Ziehen, Zurücksetzen) bleibt.
 
 ### 5.6 Bewegung
 - Beim Laden: ein gestaffeltes Einblenden von Eyebrow, H1 und Text/Brett mit leichtem Hochgleiten und Skalieren, ca. 0,7 s, Versatz je 150 ms. Der bestehende `useReveal`-Hook kann für Abschnitte weiter genutzt werden.
@@ -109,13 +109,12 @@ Training, Über uns, Warum Schach?, Kontakt, Impressum, Datenschutz und 404 übe
 
 ## 7. Entscheidungen des Entwerfers (vom Nutzer nicht ausdrücklich bestätigt)
 - Umsetzung als neuer Anstrich, also Ansatz 1 innerhalb der Übergabe.
-- Brett-„Zurücksetzen“ lädt die Stellung nach 1. e4 e5 2. Sf3, nicht die Grundstellung.
+- Das Logo sitzt in Navigation und Footer auf einer weißen, abgerundeten Fläche.
 - Seitenkopf-Muster für die Unterseiten wie in 6.
 - Quellenhinweis für die Merida-Figuren im Impressum.
 
-## 8. Offene Punkte (Antwort des Nutzers nötig)
-- [OFFEN] **Logo:** das bestehende Vereinslogo (Bild) behalten oder die Wortmarke „svd.jugend“ aus dem Entwurf verwenden?
-- [OFFEN] **Startseiten-Abschnitte, die im Entwurf fehlen:** das Steinitz-Zitat („Leitbild“) und die Teaser „Über uns“ / „Was wir bieten“. Behalten (im neuen Stil) oder streichen?
+## 8. Offene Punkte
+Keine. Vom Nutzer entschieden: Das **Steinitz-Zitat („Leitbild“)** und die Teaser **„Über uns“ / „Was wir bieten“** werden von der Startseite **entfernt**. Die Unterseiten „Über uns“ und „Warum Schach?“ bleiben über die Navigation erreichbar.
 
 ## 9. Dem Umsetzer überlassen
 - genaue Abstände, Hover-Details und Breakpoints für Tablet und Handy (Hero stapelt sich, das Brett steht dann unter dem Text)

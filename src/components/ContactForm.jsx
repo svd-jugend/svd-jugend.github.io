@@ -19,7 +19,8 @@ function ContactForm() {
         title: 'Fehler',
         text: 'Bitte fülle alle Pflichtfelder aus.',
         icon: 'error',
-        confirmButtonColor: '#a6292d'
+        buttonsStyling: false,
+        customClass: { confirmButton: 'btn btn-primary' }
       });
       return;
     }
@@ -30,7 +31,8 @@ function ContactForm() {
         title: 'Bitte bestätigen',
         text: 'Bitte bestätige, dass du kein Roboter bist, indem du das reCAPTCHA löst.',
         icon: 'warning',
-        confirmButtonColor: '#a6292d',
+        buttonsStyling: false,
+        customClass: { confirmButton: 'btn btn-primary' },
         confirmButtonText: 'OK'
       });
       return;
@@ -63,7 +65,8 @@ function ContactForm() {
           title: 'Abgeschickt!',
           text: result.messageFromServer || result.message || 'Deine Nachricht wurde übermittelt und das Formular wird zurückgesetzt.',
           icon: 'success',
-          confirmButtonColor: '#a6292d',
+          buttonsStyling: false,
+          customClass: { confirmButton: 'btn btn-primary' },
           confirmButtonText: 'OK'
         });
         setName('');
@@ -79,17 +82,17 @@ function ContactForm() {
   };
 
   return (
-    <div className="contact-form-wrap" style={{ marginTop: '3rem' }}>
-      <h3 style={{ fontFamily: 'var(--font-accent)', fontSize: '1rem', letterSpacing: '0.05em', marginBottom: '2rem' }}>
-        KONTATKIERE UNS DIREKT HIER:
-      </h3>
-      
+    <div className="contact-form-wrap">
+      <p className="eyebrow eyebrow--lime">Kontaktiere uns direkt hier</p>
+
       <form onSubmit={handleSubmit} className="contact-form-premium">
         <div className="form-group-floating">
           <input
             className="form-input-floating"
             type="text"
             id="name"
+            name="name"
+            autoComplete="name"
             placeholder=" "
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -103,6 +106,9 @@ function ContactForm() {
             className="form-input-floating"
             type="email"
             id="email"
+            name="email"
+            autoComplete="email"
+            spellCheck={false}
             placeholder=" "
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -115,25 +121,26 @@ function ContactForm() {
           <textarea
             className="form-input-floating"
             id="nachricht"
+            name="nachricht"
             rows="4"
             placeholder=" "
             value={nachricht}
             onChange={(e) => setNachricht(e.target.value)}
             required
-            style={{ resize: 'vertical' }}
           ></textarea>
           <label className="form-label-floating" htmlFor="nachricht">Deine Nachricht an uns</label>
         </div>
 
-        <div className="form-group form-group-recaptcha" style={{ margin: '1rem 0' }}>
+        <div className="form-group form-group-recaptcha">
           <ReCAPTCHA
             ref={recaptchaRef}
             sitekey="6Lf8alMrAAAAABxmzBloUpWH334Vue_LKxZnnLEA"
+            theme="dark"
           />
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={isSending}>
-          {isSending ? 'Sende...' : 'Nachricht senden'}
+        <button type="submit" className="btn btn-primary contact-submit" disabled={isSending}>
+          {isSending ? 'Sende…' : 'Nachricht senden'}
         </button>
       </form>
     </div>

@@ -11,14 +11,15 @@ function EmailProtection() {
   };
 
   return (
-    <span style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: '5px' }}>
+    <span className="email-protection">
       {!isVerified ? (
         <ReCAPTCHA
           sitekey="6Lf8alMrAAAAABxmzBloUpWH334Vue_LKxZnnLEA"
+          theme="dark"
           onChange={handleCaptchaChange}
         />
       ) : (
-        <a href="mailto:svd.jugendschach@gmail.com">svd.jugendschach@gmail.com</a>
+        <a href="mailto:jugend@schach-dettingen.de">jugend@schach-dettingen.de</a>
       )}
     </span>
   );
