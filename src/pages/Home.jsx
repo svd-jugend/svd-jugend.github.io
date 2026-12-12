@@ -20,7 +20,7 @@ function Home() {
     <>
       <section className="hero container" aria-labelledby="hero-heading">
         <div className="hero-text">
-          <p className="eyebrow eyebrow--coral anim-in d1">Jugendschach · SV Dettingen/Erms</p>
+          <p className="eyebrow eyebrow--coral anim-in d1">Jugendschach · <span className="nowrap">SV Dettingen/Erms</span></p>
           <h1 id="hero-heading" className="anim-in d2">
             Dein Zug<span className="dot-lime">.</span> <br />Freitags <br />um 18&nbsp;Uhr<span className="dot-coral">.</span>
           </h1>
@@ -42,8 +42,7 @@ function Home() {
           </div>
         </div>
         <div className="hero-board anim-in d3">
-          <ChessBoard />
-          <p className="board-hint">Probier selbst einen Zug!</p>
+          <ChessBoard hint="Probier selbst einen Zug!" />
         </div>
       </section>
 

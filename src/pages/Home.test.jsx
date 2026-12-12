@@ -39,6 +39,19 @@ test('Brett und Hinweis', () => {
   expect(screen.getByText('Probier selbst einen Zug!')).toBeInTheDocument();
 });
 
+test('Hinweis steht in einer Zeile mit „Brett zurücksetzen“ direkt unter dem Brett', () => {
+  renderHome();
+  const hint = screen.getByText('Probier selbst einen Zug!');
+  const reset = screen.getByRole('button', { name: 'Brett zurücksetzen' });
+  expect(hint.parentElement).toBe(reset.parentElement);
+  expect(hint.parentElement).toHaveClass('board-actions');
+});
+
+test('„SV Dettingen/Erms“ bricht in der Dachzeile nicht um', () => {
+  renderHome();
+  expect(screen.getByText('SV Dettingen/Erms')).toHaveClass('nowrap');
+});
+
 test('Info-Leiste', () => {
   const { container } = renderHome();
   const dl = container.querySelector('dl');

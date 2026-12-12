@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ChessBoard from './ChessBoard'
 
@@ -184,4 +184,72 @@ test('Erneutes Zurücksetzen wird erneut angesagt', async () => {
   await user.click(reset)
   expect(status.textContent).not.toBe(first)
   expect(status).toHaveTextContent('Brett zurückgesetzt')
+})
+
+// --- Ziehen mit Finger oder Maus -------------------------------------------
+// jsdom kennt weder PointerEvent noch elementFromPoint: beides hier nachbilden.
+if (!window.PointerEvent) {
+  window.PointerEvent = class PointerEvent extends MouseEvent {
+    constructor(type, init = {}) {
+      super(type, init)
+      this.pointerId = init.pointerId ?? 1
+    }
+  }
+}
+
+function drag(from, to, { distance = 40 } = {}) {
+  const origElementFromPoint = document.elementFromPoint
+  document.elementFromPoint = () => sq(to)
+  fireEvent.pointerDown(sq(from), { clientX: 100, clientY: 100, button: 0, pointerId: 1 })
+  fireEvent.pointerMove(sq(from), { clientX: 100 + distance, clientY: 100 - distance, pointerId: 1 })
+  fireEvent.pointerUp(sq(from), { clientX: 100 + distance, clientY: 100 - distance, pointerId: 1 })
+  // Der Browser schickt nach dem Loslassen noch einen Klick auf das Startfeld.
+  fireEvent.click(sq(from))
+  document.elementFromPoint = origElementFromPoint
+}
+
+test('Figur lässt sich auf das Zielfeld ziehen', () => {
+  render(<ChessBoard />)
+  drag('e2', 'e4')
+  expect(sq('e4')).toHaveAccessibleName('e4, weißer Bauer')
+  expect(sq('e2')).toHaveAccessibleName('e2, leer')
+  expect(sq('e2')).not.toHaveClass('selected')
+  expect(lastMoves()).toEqual(['e2', 'e4'])
+})
+
+test('Ziehen auf ein unerlaubtes Feld lässt die Figur stehen', () => {
+  render(<ChessBoard />)
+  drag('e2', 'e5')
+  expect(sq('e2')).toHaveAccessibleName(/^e2, weißer Bauer/)
+  expect(sq('e5')).toHaveAccessibleName(/^e5, leer/)
+})
+
+test('kurzes Wackeln beim Antippen zählt nicht als Ziehen', () => {
+  render(<ChessBoard />)
+  drag('e2', 'e4', { distance: 2 })
+  expect(sq('e2')).toHaveClass('selected')
+  expect(sq('e4')).toHaveAccessibleName(/^e4, leer/)
+})
+
+test('nur Figuren am Zug sind greifbar', () => {
+  render(<ChessBoard />)
+  expect(sq('e2')).toHaveClass('draggable')
+  expect(sq('e7')).not.toHaveClass('draggable')
+  expect(sq('e4')).not.toHaveClass('draggable')
+})
+
+test('nach einem Fingerzug ohne Klick reagiert das nächste Antippen', async () => {
+  vi.useFakeTimers()
+  render(<ChessBoard />)
+  const origElementFromPoint = document.elementFromPoint
+  document.elementFromPoint = () => sq('e4')
+  fireEvent.pointerDown(sq('e2'), { clientX: 100, clientY: 100, button: 0, pointerId: 1 })
+  fireEvent.pointerMove(sq('e2'), { clientX: 100, clientY: 40, pointerId: 1 })
+  fireEvent.pointerUp(sq('e2'), { clientX: 100, clientY: 40, pointerId: 1 })
+  document.elementFromPoint = origElementFromPoint
+  act(() => { vi.runAllTimers() })
+  vi.useRealTimers()
+  // Kein Klick vom Handy; jetzt Schwarz antippen
+  fireEvent.click(sq('e7'))
+  expect(sq('e7')).toHaveClass('selected')
 })

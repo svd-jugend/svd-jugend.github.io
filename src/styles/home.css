@@ -25,8 +25,7 @@
 .board-hint {
   color: var(--muted-2);
   font-size: 0.95rem;
-  margin: 1rem 0 0;
-  text-align: center;
+  margin: 0;
 }
 
 /* Lade-Animation */
