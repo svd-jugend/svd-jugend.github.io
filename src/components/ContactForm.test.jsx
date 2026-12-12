@@ -99,6 +99,7 @@ test('reCAPTCHA nutzt Sitekey und dunkles Theme', () => {
   render(<ContactForm />);
   expect(recaptcha.props.sitekey).toBe(SITEKEY);
   expect(recaptcha.props.theme).toBe('dark');
+  expect(recaptcha.props.className).toBe('recaptcha-fit');
 });
 
 test('Felder bleiben erreichbar', () => {

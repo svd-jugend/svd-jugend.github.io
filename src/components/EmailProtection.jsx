@@ -15,6 +15,7 @@ function EmailProtection() {
     <span className="email-protection">
       {!isVerified ? (
         <ReCAPTCHA
+          className="recaptcha-fit"
           sitekey={RECAPTCHA_SITE_KEY}
           theme="dark"
           onChange={handleCaptchaChange}

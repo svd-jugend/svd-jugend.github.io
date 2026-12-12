@@ -18,6 +18,9 @@
 .email-protection {
   display: inline-block;
   vertical-align: middle;
+  /* volle Breite, damit das reCAPTCHA darin seinen Platz messen kann */
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* ── Karte ── */
@@ -103,6 +106,27 @@ textarea.form-input-floating {
   margin: .5rem 0;
   max-width: 100%;
   overflow-x: auto;
+}
+
+/* reCAPTCHA ist fest 304 × 78 px. Auf schmalen Handys schrumpft es stufenweise,
+   statt aus der Spalte zu ragen. Kleiner als 0.76 nicht, sonst wird es schwer bedienbar. */
+.recaptcha-fit {
+  container-type: inline-size;
+  width: 100%;
+}
+.recaptcha-fit > div {
+  transform: scale(var(--recaptcha-scale, 1));
+  transform-origin: 0 0;
+  margin-bottom: calc(78px * (var(--recaptcha-scale, 1) - 1));
+}
+@container (max-width: 303px) {
+  .recaptcha-fit > div { --recaptcha-scale: .92; }
+}
+@container (max-width: 279px) {
+  .recaptcha-fit > div { --recaptcha-scale: .84; }
+}
+@container (max-width: 255px) {
+  .recaptcha-fit > div { --recaptcha-scale: .76; }
 }
 .contact-submit {
   width: 100%;

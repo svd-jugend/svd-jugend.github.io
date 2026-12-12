@@ -135,6 +135,7 @@ function ContactForm() {
         <div className="form-group form-group-recaptcha">
           <ReCAPTCHA
             ref={recaptchaRef}
+            className="recaptcha-fit"
             sitekey={RECAPTCHA_SITE_KEY}
             theme="dark"
           />

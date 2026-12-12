@@ -175,3 +175,10 @@ test('reCAPTCHA-Websiteschlüssel steht nur in src/config.js', () => {
   expect(hits).toEqual([])
   expect(read('src/config.js')).toMatch(keyPattern)
 })
+
+test('reCAPTCHA schrumpft auf schmalen Handys statt zu scrollen', () => {
+  const css = read('src/styles/contact.css')
+  expect(css).toMatch(/\.recaptcha-fit\s*\{[^}]*container-type:\s*inline-size/)
+  expect(css).toMatch(/@container\s*\(max-width:\s*303/)
+  expect(read('src/components/EmailProtection.jsx')).toContain('className="recaptcha-fit"')
+})
