@@ -533,7 +533,7 @@ function Datenschutz() {
               <strong>Kontaktformular: </strong>Wenn Nutzer über unser Kontaktformular mit uns in Kontakt treten,
               werden die von ihnen eingegebenen Daten zur Bearbeitung ihrer Anfrage verarbeitet. Dies umfasst die im Formular
               abgefragten Daten (Name, E-Mail, Nachricht). Die Daten werden über eine Verbindung zu einem Google Apps Script an ein
-              Google Sheet weitergeleitet und dort gespeichert, sowie ggf. als E-Mail an unsere Jugend-E-Mail-Adresse gesendet. Die
+              Google Sheet weitergeleitet und dort gespeichert, sowie als E-Mail an kontakt@schach-dettingen.de gesendet. Die
               Datenübertragung zu Google-Servern (ggf. in die USA) ist durch entsprechende Vereinbarungen mit Google (z.B.
               Standardvertragsklauseln, Data Privacy Framework Zertifizierung) abgesichert.
             </li>
