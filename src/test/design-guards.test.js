@@ -179,6 +179,12 @@ test('reCAPTCHA-Websiteschlüssel steht nur in src/config.js', () => {
 test('reCAPTCHA schrumpft auf schmalen Handys statt zu scrollen', () => {
   const css = read('src/styles/contact.css')
   expect(css).toMatch(/\.recaptcha-fit\s*\{[^}]*container-type:\s*inline-size/)
-  expect(css).toMatch(/@container\s*\(max-width:\s*303/)
+  expect(css).toMatch(/@container\s*\(max-width:\s*301/)
   expect(read('src/components/EmailProtection.jsx')).toContain('className="recaptcha-fit"')
+})
+
+test('reCAPTCHA zeigt nur die dunkle Box ohne hellen Iframe-Rand, auf Deutsch', () => {
+  const css = read('src/styles/contact.css')
+  expect(css).toMatch(/\.recaptcha-fit > div > div\s*\{[^}]*width:\s*302px[^}]*height:\s*76px[^}]*overflow:\s*hidden/)
+  expect(read('src/components/EmailProtection.jsx')).toContain('hl="de"')
 })

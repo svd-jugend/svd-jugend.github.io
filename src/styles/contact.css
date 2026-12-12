@@ -108,8 +108,10 @@ textarea.form-input-floating {
   overflow-x: auto;
 }
 
-/* reCAPTCHA ist fest 304 × 78 px. Auf schmalen Handys schrumpft es stufenweise,
-   statt aus der Spalte zu ragen. Kleiner als 0.76 nicht, sonst wird es schwer bedienbar. */
+/* Das reCAPTCHA-Iframe ist 304 × 78 px, die dunkle Box darin nur 302 × 76 px;
+   rechts und unten bleibt ein heller Rand. Wir zeigen nur die Box.
+   Auf schmalen Handys schrumpft sie stufenweise, statt aus der Spalte zu ragen.
+   Kleiner als 0.76 nicht, sonst wird das Kästchen schwer antippbar. */
 .recaptcha-fit {
   container-type: inline-size;
   width: 100%;
@@ -117,15 +119,22 @@ textarea.form-input-floating {
 .recaptcha-fit > div {
   transform: scale(var(--recaptcha-scale, 1));
   transform-origin: 0 0;
-  margin-bottom: calc(78px * (var(--recaptcha-scale, 1) - 1));
+  margin-bottom: calc(76px * (var(--recaptcha-scale, 1) - 1));
 }
-@container (max-width: 303px) {
+/* !important, weil reCAPTCHA die Größe als Inline-Style setzt */
+.recaptcha-fit > div > div {
+  width: 302px !important;
+  height: 76px !important;
+  overflow: hidden;
+  border-radius: 3px;
+}
+@container (max-width: 301px) {
   .recaptcha-fit > div { --recaptcha-scale: .92; }
 }
-@container (max-width: 279px) {
+@container (max-width: 277px) {
   .recaptcha-fit > div { --recaptcha-scale: .84; }
 }
-@container (max-width: 255px) {
+@container (max-width: 253px) {
   .recaptcha-fit > div { --recaptcha-scale: .76; }
 }
 .contact-submit {

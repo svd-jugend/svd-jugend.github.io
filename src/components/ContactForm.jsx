@@ -138,6 +138,7 @@ function ContactForm() {
             className="recaptcha-fit"
             sitekey={RECAPTCHA_SITE_KEY}
             theme="dark"
+            hl="de"
           />
         </div>
 

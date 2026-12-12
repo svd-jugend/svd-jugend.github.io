@@ -18,6 +18,7 @@ function EmailProtection() {
           className="recaptcha-fit"
           sitekey={RECAPTCHA_SITE_KEY}
           theme="dark"
+          hl="de"
           onChange={handleCaptchaChange}
         />
       ) : (
