@@ -3,8 +3,10 @@ import EmailProtection from '../components/EmailProtection';
 import LeafletMap from '../components/LeafletMap';
 import ContactForm from '../components/ContactForm';
 import { useReveal } from '../hooks/useReveal';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function Kontakt() {
+  usePageTitle('Kontakt');
   const s1 = useReveal();
   const mapRef = useReveal();
 

@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function NotFound() {
+  usePageTitle('Seite nicht gefunden');
   return (
     <>
       <div className="page-hero page-hero--tall">

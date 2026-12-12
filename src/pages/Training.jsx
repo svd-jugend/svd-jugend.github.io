@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../hooks/useReveal';
 import { pieceSrc } from '../components/pieces';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function Training() {
+  usePageTitle('Training');
   const s1 = useReveal();
   const s2 = useReveal();
   const s3 = useReveal();

@@ -2,8 +2,10 @@ import React from 'react';
 import SchachInfografik from '../../assets/SchachInfografik.webp';
 import brochurePdf from '../../assets/downloads/SchachMachtSchlau.pdf';
 import { useReveal } from '../hooks/useReveal';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function WarumSchach() {
+  usePageTitle('Warum Schach?');
   const s1 = useReveal();
   const s2 = useReveal();
   const s3 = useReveal();

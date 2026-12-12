@@ -34,3 +34,8 @@ test('Adresse und Jugendleiter bleiben', () => {
   expect(screen.getByText(/Altes Rathaus, Hülbener Straße 1/)).toBeInTheDocument();
   expect(screen.getByText('Jugendleiter')).toHaveClass('eyebrow--lime');
 });
+
+test('Kontakt setzt einen eigenen Tab-Titel', () => {
+  renderKontakt();
+  expect(document.title).toBe('Kontakt – SV Dettingen/Erms Jugend');
+});

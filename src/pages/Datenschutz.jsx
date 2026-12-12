@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function Datenschutz() {
+  usePageTitle('Datenschutz');
   return (
     <>
       <div className="page-hero">

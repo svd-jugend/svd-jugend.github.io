@@ -202,3 +202,35 @@ test('Trainingsort heißt überall „Altes Rathaus, Hülbener Straße 1“', ()
   expect(read('src/pages/Home.jsx')).toContain('Hülbener Straße 1');
   expect(read('src/pages/Training.jsx')).toContain('Hülbener Straße 1');
 });
+
+describe('Technik rund um die Seite', () => {
+  const html = read('index.html')
+
+  test('Favicon und iPhone-Symbol werden mit ausgeliefert', () => {
+    expect(existsSync(join(root, 'public/favicon.ico'))).toBe(true)
+    expect(existsSync(join(root, 'public/apple-touch-icon.png'))).toBe(true)
+    expect(html).toContain('href="/favicon.ico"')
+    expect(html).toMatch(/<link rel="apple-touch-icon"[^>]*href="\/apple-touch-icon.png"/)
+  })
+
+  test('Beschreibung und Vorschau beim Teilen (WhatsApp, Google)', () => {
+    expect(html).toMatch(/<meta name="description" content="[^"]{60,160}"/)
+    for (const prop of ['og:type', 'og:locale', 'og:site_name', 'og:title', 'og:description', 'og:image']) {
+      expect(html, prop).toContain(`property="${prop}"`)
+    }
+    expect(html).toMatch(/property="og:image" content="https:\/\/[^"]+\/og-image.png"/)
+    expect(existsSync(join(root, 'public/og-image.png'))).toBe(true)
+  })
+
+  test('keine alten HTML-Seiten mehr neben index.html', () => {
+    const stray = readdirSync(root).filter((f) => f.endsWith('.html') && f !== 'index.html')
+    expect(stray).toEqual([])
+    expect(existsSync(join(root, '_legacy_backup'))).toBe(false)
+  })
+
+  test('Deploy nutzt actions/checkout@v4', () => {
+    const wf = read('.github/workflows/azure-static-web-apps-nice-hill-048c58f10.yml')
+    expect(wf).toContain('actions/checkout@v4')
+    expect(wf).not.toContain('actions/checkout@v3')
+  })
+})

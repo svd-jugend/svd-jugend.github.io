@@ -4,6 +4,7 @@ import ChessBoard from '../components/ChessBoard';
 import qrJugendschach from '../../assets/qr-jugendschach.png';
 import qrSchachkurse from '../../assets/qr-schachkurse.png';
 import { useReveal } from '../hooks/useReveal';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const STEPS = [
   { move: 'e4', tone: 'lime', title: 'Vorbeikommen', text: 'Komm freitags ab 18 Uhr unverbindlich zur Schnupperstunde.' },
@@ -12,6 +13,7 @@ const STEPS = [
 ];
 
 function Home() {
+  usePageTitle();
   const infoRef = useReveal();
   const stepsRef = useReveal();
   const waRef = useReveal();

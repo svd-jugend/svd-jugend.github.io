@@ -1,7 +1,9 @@
 import React from 'react';
 import { useReveal } from '../hooks/useReveal';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function UeberUns() {
+  usePageTitle('Über uns');
   const s1 = useReveal();
   const s2 = useReveal();
   const s3 = useReveal();

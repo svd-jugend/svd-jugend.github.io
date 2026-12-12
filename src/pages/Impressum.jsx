@@ -1,6 +1,8 @@
 import React from 'react';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function Impressum() {
+  usePageTitle('Impressum');
   return (
     <>
       <div className="page-hero">
