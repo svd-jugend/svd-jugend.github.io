@@ -33,7 +33,7 @@ function Training() {
       piece: 'r',
       title: 'Stufe 3: Turm (Eröffnung & Endspiel)',
       badge: 'FORTGESCHRITTEN II',
-      description: 'Wir analysieren klassische Eröffnungskonzepte (z.B. das Zentrumsspiel) und widmen uns den Gesetzmäßigkeiten elementarer Endspiele (Bauernstrukturen und Turmendspiele).',
+      description: 'Wir analysieren klassische Eröffnungskonzepte (z. B. das Zentrumsspiel) und widmen uns den Gesetzmäßigkeiten elementarer Endspiele (Bauernstrukturen und Turmendspiele).',
       focus: 'Eröffnungstheorie, Bauernstrukturen, Endspielpraxis',
     },
     {
@@ -59,7 +59,7 @@ function Training() {
     },
     {
       question: 'Muss mein Kind bereits Vorkenntnisse haben?',
-      answer: 'Nein, überhaupt nicht. In unserer Stufe 1 (Bauer) fangen wir komplett bei Null an. Wir erklären jede Figur einzeln und spielerisch. Kinder, die bereits die Regeln beherrschen, steigen direkt in Stufe 2 oder 3 ein.',
+      answer: 'Nein, überhaupt nicht. In unserer Stufe 1 (Bauer) fangen wir komplett bei null an. Wir erklären jede Figur einzeln und spielerisch. Kinder, die bereits die Regeln beherrschen, steigen direkt in Stufe 2 oder 3 ein.',
     },
     {
       question: 'Wie läuft eine Schnupperstunde ab?',
@@ -67,7 +67,7 @@ function Training() {
     },
     {
       question: 'Gibt es spezielle Schachkurse mit Zertifikat?',
-      answer: 'Ja, wir trainieren nach etablierten Lehrmethoden. Kinder können bei uns offizielle Schachdiplome (Bauerndiplo, Springerdiplom, Läuferdiplom) erwerben. Am Ende einer Kursstufe gibt es eine kleine, spielerische Prüfung und eine Urkunde.',
+      answer: 'Ja, wir trainieren nach etablierten Lehrmethoden. Kinder können bei uns offizielle Schachdiplome (Bauerndiplom, Springerdiplom, Läuferdiplom) erwerben. Am Ende einer Kursstufe gibt es eine kleine, spielerische Prüfung und eine Urkunde.',
     },
   ];
 
@@ -115,7 +115,7 @@ function Training() {
                   <div className="detail-row">
                     <div className="detail-label">Ort</div>
                     <div className="detail-value">
-                      <strong>Altes Rathaus 1</strong>, Hülbener Straße 1, 72581 Dettingen/Erms (Vereinsheim des SV Dettingen/Erms e.V.)
+                      <strong>Altes Rathaus</strong>, Hülbener Straße 1, 72581 Dettingen/Erms (Vereinsheim des SV Dettingen/Erms e.V.)
                     </div>
                   </div>
                   <div className="detail-row">

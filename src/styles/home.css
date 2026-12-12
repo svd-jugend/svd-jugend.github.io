@@ -71,16 +71,15 @@
   margin: 0;
 }
 .info-sub {
+  /* eigene, engere Zeilenhöhe, falls die Zeile auf dem Handy umbricht */
+  display: inline-block;
+  line-height: 1.45;
+  margin-top: .35rem;
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 0.95rem;
   color: var(--muted-2);
 }
-.info-box--coral { background: var(--coral); border-color: var(--coral); }
-.info-box--coral dt,
-.info-box--coral dd,
-.info-box--coral .info-sub { color: var(--bg); }
-.info-box--coral dd { font-weight: 800; }
 
 /* In 3 Zügen dabei */
 .steps {

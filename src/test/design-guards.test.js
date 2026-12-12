@@ -188,3 +188,17 @@ test('reCAPTCHA zeigt nur die dunkle Box ohne hellen Iframe-Rand, auf Deutsch', 
   expect(css).toMatch(/\.recaptcha-fit > div > div\s*\{[^}]*width:\s*302px[^}]*height:\s*76px[^}]*overflow:\s*hidden/)
   expect(read('src/components/EmailProtection.jsx')).toContain('hl="de"')
 })
+
+test('bekannte Schreibfehler kommen in den Seiten nicht mehr vor', () => {
+  const pages = jsxFiles('src/pages').filter((f) => !f.endsWith('.test.jsx')).map(read).join('\n');
+  for (const typo of ['Bauerndiplo,', 'Name, Age,', 'verstoßt', '" is jeder', 'bei Null an', 'Abs.1 ', 'E-Mailversand', 'entsprechend\n            informieren', 'z.B.']) {
+    expect(pages, typo).not.toContain(typo);
+  }
+});
+
+test('Trainingsort heißt überall „Altes Rathaus, Hülbener Straße 1“', () => {
+  const all = [...jsxFiles('src/pages'), ...jsxFiles('src/components')].map(read).join('\n');
+  expect(all).not.toMatch(/Altes Rathaus 1/);
+  expect(read('src/pages/Home.jsx')).toContain('Hülbener Straße 1');
+  expect(read('src/pages/Training.jsx')).toContain('Hülbener Straße 1');
+});

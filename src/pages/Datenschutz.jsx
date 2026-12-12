@@ -17,14 +17,14 @@ function Datenschutz() {
           <h2 id="m716">Präambel</h2>
           <p>
             Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, welche Arten Ihrer
-            personenbezogenen Daten (nachfolgend auch kurz als "Daten" bezeichnet) wir zu welchen Zwecken und in welchem Umfang
+            personenbezogenen Daten (nachfolgend auch kurz als „Daten“ bezeichnet) wir zu welchen Zwecken und in welchem Umfang
             verarbeiten. Die Datenschutzerklärung gilt für alle von uns durchgeführten Verarbeitungen personenbezogener
             Daten, sowohl im Rahmen der Erbringung unserer Leistungen als auch insbesondere auf unseren Webseiten, in mobilen
             Applikationen sowie innerhalb externer Onlinepräsenzen, wie z.&nbsp;B. unserer Social-Media-Profile (nachfolgend zusammenfassend
-            bezeichnet als "Onlineangebot").
+            bezeichnet als „Onlineangebot“).
           </p>
           <p>Die verwendeten Begriffe sind nicht geschlechtsspezifisch.</p>
-          <p>Stand: 4. Juni 2024</p>
+          <p>Stand: 13. Dezember 2026</p>
         </section>
 
         <section>
@@ -150,10 +150,10 @@ function Datenschutz() {
             <strong>Hinweis auf Geltung DSGVO und Schweizer DSG: </strong>Diese Datenschutzhinweise dienen sowohl der
             Informationserteilung nach dem Schweizer DSG als auch nach der Datenschutzgrundverordnung (DSGVO). Aus diesem Grund
             bitten wir Sie zu beachten, dass aufgrund der breiteren räumlichen Anwendung und Verständlichkeit die Begriffe der
-            DSGVO verwendet werden. Insbesondere statt der im Schweizer DSG verwendeten Begriffe „Bearbeitung" von
-            „Personendaten", "überwiegendes Interesse" und "besonders schützenswerte Personendaten" werden die in der DSGVO
-            verwendeten Begriffe „Verarbeitung" von „personenbezogenen Daten" sowie "berechtigtes Interesse" und "besondere
-            Kategorien von Daten" verwendet. Die gesetzliche Bedeutung der Begriffe wird jedoch im Rahmen der Geltung des
+            DSGVO verwendet werden. Insbesondere statt der im Schweizer DSG verwendeten Begriffe „Bearbeitung“ von
+            „Personendaten“, „überwiegendes Interesse“ und „besonders schützenswerte Personendaten“ werden die in der DSGVO
+            verwendeten Begriffe „Verarbeitung“ von „personenbezogenen Daten“ sowie „berechtigtes Interesse“ und „besondere
+            Kategorien von Daten“ verwendet. Die gesetzliche Bedeutung der Begriffe wird jedoch im Rahmen der Geltung des
             Schweizer DSG weiterhin nach dem Schweizer DSG bestimmt.
           </p>
         </section>
@@ -212,7 +212,7 @@ function Datenschutz() {
           <h2 id="m12">Allgemeine Informationen zur Datenspeicherung und Löschung</h2>
           <p>
             Wir löschen personenbezogene Daten, die wir verarbeiten, gemäß den gesetzlichen Bestimmungen, sobald die
-            zugrundeliegenden Einwilligungen widerrufen werden oder keine weitere rechtliche Grundlagen für die Verarbeitung
+            zugrundeliegenden Einwilligungen widerrufen werden oder keine weiteren rechtlichen Grundlagen für die Verarbeitung
             bestehen. Dies betrifft Fälle, in denen der ursprüngliche Verarbeitungszweck entfällt oder die Daten nicht mehr
             benötigt werden. Ausnahmen von dieser Regelung bestehen, wenn gesetzliche Pflichten oder besondere Interessen eine
             längere Aufbewahrung oder Archivierung der Daten erfordern.
@@ -226,12 +226,12 @@ function Datenschutz() {
             Unsere Datenschutzhinweise enthalten zusätzliche Informationen zur Aufbewahrung und Löschung von Daten, die
             speziell für bestimmte Verarbeitungsprozesse gelten.
           </p>
-          <p>Bei mehreren Angaben zur Aufbewahrungsdauer oder Löschungsfristen eines Datums, ist stets die längste Frist maßgeblich.</p>
+          <p>Bei mehreren Angaben zur Aufbewahrungsdauer oder Löschungsfristen eines Datums ist stets die längste Frist maßgeblich.</p>
           <p>
             Beginnt eine Frist nicht ausdrücklich zu einem bestimmten Datum und beträgt sie mindestens ein Jahr, so startet sie
             automatisch am Ende des Kalenderjahres, in dem das fristauslösende Ereignis eingetreten ist. Im Fall laufender
             Vertragsverhältnisse, in deren Rahmen Daten gespeichert werden, ist das fristauslösende Ereignis der Zeitpunkt des
-            Wirksamwerdens der Kündigung oder sonstige Beendigung des Rechtsverhältnisses.
+            Wirksamwerdens der Kündigung oder sonstigen Beendigung des Rechtsverhältnisses.
           </p>
           <p>
             Daten, die nicht mehr für den ursprünglich vorgesehenen Zweck, sondern aufgrund gesetzlicher Vorgaben oder anderer
@@ -312,9 +312,9 @@ function Datenschutz() {
             <li>
               <strong>Beschwerde bei Aufsichtsbehörde:</strong> Sie haben unbeschadet eines anderweitigen verwaltungsrechtlichen
               oder gerichtlichen Rechtsbehelfs das Recht auf Beschwerde bei einer Aufsichtsbehörde, insbesondere in dem
-              Mitgliedstaat ihres gewöhnlichen Aufenthaltsorts, ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes,
+              Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes,
               wenn Sie der Ansicht sind, dass die Verarbeitung der Sie betreffenden personenbezogenen Daten gegen die Vorgaben der
-              DSGVO verstoßt.
+              DSGVO verstößt.
             </li>
           </ul>
         </section>
@@ -323,7 +323,7 @@ function Datenschutz() {
           <h2 id="m354">Wahrnehmung von Aufgaben nach Satzung oder Geschäftsordnung</h2>
           <p>
             Wir verarbeiten die Daten unserer Mitglieder, Unterstützer, Interessenten, Geschäftspartner oder sonstiger
-            Personen (Zusammenfassend "Betroffene"), wenn wir mit ihnen in einem Mitgliedschafts- oder sonstigem geschäftlichen
+            Personen (zusammenfassend „Betroffene“), wenn wir mit ihnen in einem Mitgliedschafts- oder sonstigen geschäftlichen
             Verhältnis stehen und unsere Aufgaben wahrnehmen sowie Empfänger von Leistungen und Zuwendungen sind. Im Übrigen
             verarbeiten wir die Daten Betroffener auf Grundlage unserer berechtigten Interessen, z.&nbsp;B. wenn es sich um administrative
             Aufgaben oder Öffentlichkeitsarbeit handelt.
@@ -331,24 +331,24 @@ function Datenschutz() {
           <p>
             Die hierbei verarbeiteten Daten, die Art, der Umfang und der Zweck und die Erforderlichkeit ihrer Verarbeitung,
             bestimmen sich nach dem zugrundeliegenden Mitgliedschafts- oder Vertragsverhältnis, aus dem sich auch die
-            Erforderlichkeit etwaiger Datenangaben ergeben (im Übrigen weisen wir auf erforderliche Daten hin).
+            Erforderlichkeit etwaiger Datenangaben ergibt (im Übrigen weisen wir auf erforderliche Daten hin).
           </p>
           <p>
             Wir löschen Daten, die zur Erbringung unserer satzungs- und geschäftsmäßigen Zwecke nicht mehr erforderlich sind.
             Dies bestimmt sich entsprechend der jeweiligen Aufgaben und vertraglichen Beziehungen. Wir bewahren die Daten so lange
             auf, wie sie zur Geschäftsabwicklung, als auch im Hinblick auf etwaige Gewährleistungs- oder Haftungspflichten auf
-            Grundlage unserer berechtigten Interesse an deren Regelung relevant sein können. Die Erforderlichkeit der Aufbewahrung
+            Grundlage unserer berechtigten Interessen an deren Regelung relevant sein können. Die Erforderlichkeit der Aufbewahrung
             der Daten wird regelmäßig überprüft; im Übrigen gelten die gesetzlichen Aufbewahrungspflichten.
           </p>
           <ul>
             <li>
               <strong>Verarbeitete Datenarten:</strong> Bestandsdaten (z.&nbsp;B. der vollständige Name, Wohnadresse,
               Kontaktinformationen, Kundennummer, etc.); Kontaktdaten (z.&nbsp;B. Post- und E-Mail-Adressen oder
-              Telefonnummern); Vertragsdaten (z.&nbsp;B. Vertragsgegenstand, Laufzeit, Kundenkategorie); Mitgliederdaten (z.B.
-              persönliche Daten wie Name, Age, Geschlecht, Kontaktdaten (E-Mail-Adresse, Telefonnummer), Mitgliedsnummer,
+              Telefonnummern); Vertragsdaten (z.&nbsp;B. Vertragsgegenstand, Laufzeit, Kundenkategorie); Mitgliederdaten (z.&nbsp;B.
+              persönliche Daten wie Name, Alter, Geschlecht, Kontaktdaten (E-Mail-Adresse, Telefonnummer), Mitgliedsnummer,
               Informationen über Mitgliedsbeiträge, Teilnahme an Veranstaltungen, etc.); Zahlungsdaten (z.&nbsp;B.
-              Bankverbindungen, Rechnungen, Zahlungshistorie). Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beiträge
-              sowie die sie betreffenden Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung).
+              Bankverbindungen, Rechnungen, Zahlungshistorie). Inhaltsdaten (z.&nbsp;B. textliche oder bildliche Nachrichten und Beiträge
+              sowie die sie betreffenden Informationen, wie z.&nbsp;B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung).
             </li>
             <li><strong>Betroffene Personen:</strong> Mitglieder.</li>
             <li>
@@ -356,8 +356,8 @@ function Datenschutz() {
               Geschäftsprozesse und betriebswirtschaftliche Verfahren.
             </li>
             <li>
-              <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt "Allgemeine
-              Informationen zur Datenspeicherung und Löschung".
+              <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt „Allgemeine
+              Informationen zur Datenspeicherung und Löschung“.
             </li>
             <li>
               <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO); Vertrag
@@ -410,12 +410,12 @@ function Datenschutz() {
           </p>
           <ul>
             <li>
-              <strong>Verarbeitete Datenarten:</strong> Nutzungsdaten (z. B. Seitenaufrufe und Verweildauer, Klickpfade,
+              <strong>Verarbeitete Datenarten:</strong> Nutzungsdaten (z.&nbsp;B. Seitenaufrufe und Verweildauer, Klickpfade,
               Nutzungsintensität und -frequenz, verwendete Gerätetypen und Betriebssysteme, Interaktionen mit Inhalten und
-              Funktionen); Meta-, Kommunikations- und Verfahrensdaten (z. B. IP-Adressen, Zeitangaben, Identifikationsnummern,
+              Funktionen); Meta-, Kommunikations- und Verfahrensdaten (z.&nbsp;B. IP-Adressen, Zeitangaben, Identifikationsnummern,
               beteiligte Personen); Protokolldaten (z.&nbsp;B. Logfiles betreffend Logins oder den Abruf von Daten oder
-              Zugriffszeiten.). Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beiträge sowie die sie betreffenden
-              Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung).
+              Zugriffszeiten). Inhaltsdaten (z.&nbsp;B. textliche oder bildliche Nachrichten und Beiträge sowie die sie betreffenden
+              Informationen, wie z.&nbsp;B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung).
             </li>
             <li><strong>Betroffene Personen:</strong> Nutzer (z.&nbsp;B. Webseitenbesucher, Nutzer von Onlinediensten).</li>
             <li>
@@ -424,25 +424,28 @@ function Datenschutz() {
               (Computer, Server etc.)). Sicherheitsmaßnahmen.
             </li>
             <li>
-              <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt "Allgemeine
-              Informationen zur Datenspeicherung und Löschung".
+              <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt „Allgemeine
+              Informationen zur Datenspeicherung und Löschung“.
             </li>
             <li><strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).</li>
           </ul>
           <p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p>
           <ul>
             <li>
-              <strong>Bereitstellung Onlineangebot auf gemietetem Speicherplatz (GitHub Pages): </strong>Für die
-              Bereitstellung unseres Onlineangebotes nutzen wir Speicherplatz, Rechenkapazität und Software, die wir von GitHub,
-              Inc. (GitHub Pages) beziehen. GitHub verarbeitet Zugriffsdaten. Weitere Informationen finden Sie in der
-              Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
+              <strong>Bereitstellung Onlineangebot auf gemietetem Speicherplatz (Microsoft Azure Static Web Apps): </strong>Für die
+              Bereitstellung unseres Onlineangebotes nutzen wir Speicherplatz, Rechenkapazität und Software des Dienstes
+              Microsoft Azure Static Web Apps. Anbieter ist die Microsoft Ireland Operations Limited, One Microsoft Place,
+              South County Business Park, Leopardstown, Dublin 18, Irland. Microsoft verarbeitet dabei Zugriffsdaten.
+              Eine Übermittlung in die USA ist nicht ausgeschlossen; Microsoft ist unter dem EU-US Data Privacy Framework
+              zertifiziert. Weitere Informationen finden Sie in der{' '}
+              <a href="https://www.microsoft.com/de-de/privacy/privacystatement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Microsoft</a>; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
             </li>
             <li>
               <strong>Erhebung von Zugriffsdaten und Logfiles: </strong>Der Zugriff auf unser Onlineangebot wird in Form von
-              sogenannten "Server-Logfiles" protokolliert (typischerweise durch unseren Hoster GitHub Pages). Zu den
+              sogenannten „Server-Logfiles“ protokolliert (durch unseren Hoster Microsoft Azure). Zu den
               Serverlogfiles können die Adresse und der Name der abgerufenen Webseiten und Dateien, Datum und Uhrzeit des Abrufs,
               übertragene Datenmengen, Meldung über erfolgreichen Abruf, Browsertyp nebst Version, das Betriebssystem des Nutzers,
-              Referrer URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die
+              Referrer-URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die
               Serverlogfiles können zum einen zu Sicherheitszwecken eingesetzt werden, z.&nbsp;B. um eine Überlastung der Server zu
               vermeiden (insbesondere im Fall von missbräuchlichen Angriffen, sogenannten DDoS-Attacken), und zum anderen, um die
               Auslastung der Server und ihre Stabilität sicherzustellen; <strong>Rechtsgrundlagen:</strong> Berechtigte
@@ -455,13 +458,13 @@ function Datenschutz() {
               <strong>E-Mail-Versand und -Hosting (für jugend@schach-dettingen.de und info@schach-dettingen.de): </strong>Die von
               uns für die E-Mail-Kommunikation genutzten Dienste umfassen ebenfalls den Versand, den Empfang sowie
               die Speicherung von E-Mails. Zu diesen Zwecken werden die Adressen der Empfänger sowie Absender als auch weitere
-              Informationen betreffend den E-Mailversand (z.&nbsp;B. die beteiligten Provider) sowie die Inhalte der jeweiligen
+              Informationen betreffend den E-Mail-Versand (z.&nbsp;B. die beteiligten Provider) sowie die Inhalte der jeweiligen
               E-Mails verarbeitet. Die vorgenannten Daten können ferner zu Zwecken der Erkennung von SPAM verarbeitet werden. Wir bitten
-              darum, zu beachten, dass E-Mails im Internet grundsätzlich nicht verschlüsselt versendet werden, es sei denn eine
+              darum, zu beachten, dass E-Mails im Internet grundsätzlich nicht verschlüsselt versendet werden, es sei denn, eine
               Ende-zu-Ende-Verschlüsselung wird verwendet. Im Regelfall werden E-Mails zwar auf dem Transportweg verschlüsselt,
               aber nicht auf den Servern, von denen sie abgesendet und empfangen werden. Wir können daher für den Übertragungsweg
               der E-Mails zwischen dem Absender und dem Empfang auf unserem Server bzw. dem Server unseres E-Mail-Providers keine
-              Verantwortung übernehmen; <strong>Dienstanbieter:</strong> wint.global GmbH, In der Steele 35, 40599 Düsseldorf;
+              Verantwortung übernehmen; <strong>Dienstanbieter:</strong> wint.global GmbH, In der Steele 35, 40599 Düsseldorf;{' '}
               <strong>Datenschutzerklärung:</strong> <a href="https://wint.global/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer">https://wint.global/datenschutzerklaerung/</a>; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO), bei Vertragsanbahnung oder -erfüllung Art. 6 Abs. 1 lit. b) DSGVO.
             </li>
           </ul>
@@ -474,7 +477,7 @@ function Datenschutz() {
             Textdateien, die im Internetbrowser bzw. vom Internetbrowser auf dem Computersystem des Nutzers gespeichert werden.
           </p>
           <p>
-            Es ist jedoch möglich, dass von uns eingebundene Dienste von Drittanbietern (siehe unten, z.B. Google
+            Es ist jedoch möglich, dass von uns eingebundene Dienste von Drittanbietern (siehe unten, z.&nbsp;B. Google
             reCAPTCHA, Google Fonts, Leaflet/OpenStreetMap-Kartenkacheln) eigene Cookies verwenden. Für den Einsatz dieser Cookies
             und die damit verbundene Datenverarbeitung durch die Drittanbieter sind diese selbst verantwortlich. Bitte beachten Sie
             die entsprechenden Abschnitte zu diesen Diensten und deren Datenschutzerklärungen.
@@ -510,7 +513,7 @@ function Datenschutz() {
           <ul>
             <li>
               <strong>Verarbeitete Datenarten:</strong> Kontaktdaten (z.&nbsp;B. Name, E-Mail-Adresse); Inhaltsdaten (z.&nbsp;B.
-              Inhalt der Anfrage). Von unserem System ggf. Meta-/Kommunikationsdaten (z.B. IP-Adresse beim Absenden des
+              Inhalt der Anfrage). Von unserem System ggf. Meta-/Kommunikationsdaten (z.&nbsp;B. IP-Adresse beim Absenden des
               Formulars, Zeitstempel – wird durch Google Apps Script und Google Forms/Sheets gehandhabt).
             </li>
             <li><strong>Betroffene Personen:</strong> Kommunikationspartner.</li>
@@ -523,8 +526,7 @@ function Datenschutz() {
             </li>
             <li>
               <strong>Rechtsgrundlagen:</strong> Vertragserfüllung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1 lit.
-              b) DSGVO), Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO), Einwilligung (Art. 6 Abs. 1 S. 1
-              lit. a) DSGVO) (z.B. durch Bestätigung der Datenschutzhinweise vor Absenden des Formulars).
+              b) DSGVO), Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
             </li>
           </ul>
           <p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p>
@@ -534,13 +536,13 @@ function Datenschutz() {
               werden die von ihnen eingegebenen Daten zur Bearbeitung ihrer Anfrage verarbeitet. Dies umfasst die im Formular
               abgefragten Daten (Name, E-Mail, Nachricht). Die Daten werden über eine Verbindung zu einem Google Apps Script an ein
               Google Sheet weitergeleitet und dort gespeichert, sowie als E-Mail an kontakt@schach-dettingen.de gesendet. Die
-              Datenübertragung zu Google-Servern (ggf. in die USA) ist durch entsprechende Vereinbarungen mit Google (z.B.
-              Standardvertragsklauseln, Data Privacy Framework Zertifizierung) abgesichert.
+              Datenübertragung zu Google-Servern (ggf. in die USA) ist durch entsprechende Vereinbarungen mit Google (z.&nbsp;B.
+              Standardvertragsklauseln, Data-Privacy-Framework-Zertifizierung) abgesichert.
             </li>
             <li>
               <strong>Google reCAPTCHA (im Kontaktformular):</strong> Zum Schutz unseres Kontaktformulars vor Spam und
               Missbrauch setzen wir Google reCAPTCHA ein. Anbieter ist Google Ireland Limited. Hierzu analysiert reCAPTCHA das
-              Verhalten des Websitebesuchers. Die bei der Analyse erfassten Daten (z.B. IP-Adresse, Verweildauer, Mausbewegungen)
+              Verhalten des Websitebesuchers. Die bei der Analyse erfassten Daten (z.&nbsp;B. IP-Adresse, Verweildauer, Mausbewegungen)
               werden an Google weitergeleitet. Die Datenverarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO
               (berechtigtes Interesse am Schutz vor Spam). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Google Datenschutz</a> und <a href="https://policies.google.com/terms?hl=de" target="_blank" rel="noopener noreferrer">Google Nutzungsbedingungen</a>.
             </li>
@@ -551,7 +553,7 @@ function Datenschutz() {
           <h2 id="m263">Webanalyse, Monitoring und Optimierung</h2>
           <p>
             Wir setzen derzeit keine expliziten Webanalyse- oder Monitoring-Dienste wie Google Analytics auf dieser
-            Webseite ein, die über die von unserem Webhoster (GitHub Pages) standardmäßig erfassten anonymisierten oder
+            Webseite ein, die über die von unserem Webhoster (Microsoft Azure) standardmäßig erfassten anonymisierten oder
             pseudonymisierten Zugriffsstatistiken hinausgehen. Sollte sich dies ändern, werden wir diese Datenschutzerklärung
             entsprechend anpassen und ggf. Ihre Einwilligung einholen.
           </p>
@@ -563,7 +565,7 @@ function Datenschutz() {
             Wir unterhalten keine offiziellen Präsenzen der Jugendabteilung in sozialen Netzwerken, die aktiv Daten von
             Besuchern dieser Webseite sammeln oder auf die wir hier direkt verlinken und bei denen eine Datenübertragung
             stattfindet. Sollten wir zukünftig solche Präsenzen einrichten, werden wir diese Datenschutzerklärung entsprechend
-            informieren.
+            anpassen.
           </p>
         </section>
 
@@ -576,8 +578,8 @@ function Datenschutz() {
           </p>
           <ul>
             <li>
-              <strong>Verarbeitete Datenarten:</strong> Nutzungsdaten (z.B. besuchte Webseiten, Interesse an Inhalten,
-              Zugriffszeiten); Meta-/Kommunikationsdaten (z.B. Geräte-Informationen, IP-Adressen).
+              <strong>Verarbeitete Datenarten:</strong> Nutzungsdaten (z.&nbsp;B. besuchte Webseiten, Interesse an Inhalten,
+              Zugriffszeiten); Meta-/Kommunikationsdaten (z.&nbsp;B. Geräte-Informationen, IP-Adressen).
             </li>
             <li><strong>Betroffene Personen:</strong> Nutzer.</li>
             <li>
@@ -593,7 +595,7 @@ function Datenschutz() {
           <p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p>
           <ul>
             <li>
-              <strong>Google Fonts (Bezug vom Google Server): </strong>Wir nutzen Google Fonts zur Darstellung von
+              <strong>Google Fonts (Bezug vom Google-Server): </strong>Wir nutzen Google Fonts zur Darstellung von
               Schriftarten. Anbieter ist Google Ireland Limited. Beim Aufruf unserer Seiten lädt Ihr Browser die benötigten
               Schriften von Google-Servern, wobei Ihre IP-Adresse und Browserdaten an Google übertragen werden können (ggf. in die
               USA). Dies erfolgt zur Gewährleistung einer einheitlichen und performanten Darstellung. Rechtsgrundlage ist unser
@@ -602,17 +604,15 @@ function Datenschutz() {
             </li>
             <li>
               <strong>OpenStreetMap (über Leaflet JS): </strong>Wir binden Kartenmaterial von OpenStreetMap (OSMF)
-              mittels der Leaflet JS Bibliothek ein, um unseren Standort darzustellen. Beim Laden der Karte werden Daten
+              mittels der Leaflet-JS-Bibliothek ein, um unseren Standort darzustellen. Beim Laden der Karte werden Daten
               (IP-Adresse, Browserdaten) an Server der OpenStreetMap-Community bzw. Kachel-Provider übertragen. Dies dient der
               Darstellung der Karte und ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a href="https://wiki.openstreetmap.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Datenschutz</a>.
             </li>
             <li>
-              <strong>JavaScript-Bibliotheken von CDNs (z.B. jQuery, Popper.js, Bootstrap JS, SweetAlert2, Leaflet):</strong>
-              Wir binden verschiedene JavaScript-Bibliotheken von Content Delivery Networks (CDNs) ein, um die Funktionalität und das
-              Design unserer Webseite zu verbessern und Ladezeiten zu optimieren. Beim Aufruf unserer Seite lädt Ihr Browser diese
-              Skripte vom jeweiligen CDN-Server. Dabei wird Ihre IP-Adresse und Browserdaten an den CDN-Anbieter übertragen. Dies
-              dient der Auslieferung der Skripte und ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f) DSGVO). Wir wählen CDNs,
-              die gängige Datenschutzstandards beachten.
+              <strong>JavaScript-Bibliotheken (z.&nbsp;B. React, Leaflet, SweetAlert2, chess.js):</strong>{' '}
+              Die von uns verwendeten JavaScript-Bibliotheken und die Schachfiguren-Grafiken sind Teil unserer Webseite und
+              werden zusammen mit ihr von unserem Hoster ausgeliefert. Für sie lädt Ihr Browser nichts von Servern Dritter
+              nach; es werden dabei keine Daten an weitere Anbieter übertragen.
             </li>
           </ul>
         </section>
@@ -627,7 +627,7 @@ function Datenschutz() {
           </p>
           <p>
             Sofern wir in dieser Datenschutzerklärung Adressen und Kontaktinformationen von Unternehmen und Organisationen
-            angeben, bitten wir zu beachten, dass die Adressen sich über die Zeit ändern können und bitten die Angaben vor
+            angeben, bitten wir zu beachten, dass die Adressen sich über die Zeit ändern können und bitten, die Angaben vor
             Kontaktaufnahme zu prüfen.
           </p>
         </section>
@@ -666,12 +666,12 @@ function Datenschutz() {
               digitalen Produkten, Dienstleistungen oder Plattformen interagieren...
             </li>
             <li>
-              <strong>Personenbezogene Daten:</strong> "Personenbezogene Daten" sind alle Informationen, die sich auf eine
-              identifizierte oder identifizierbare natürliche Person (im Folgenden "betroffene Person") beziehen...
+              <strong>Personenbezogene Daten:</strong> „Personenbezogene Daten“ sind alle Informationen, die sich auf eine
+              identifizierte oder identifizierbare natürliche Person (im Folgenden „betroffene Person“) beziehen...
             </li>
             <li>
-              <strong>Profile mit nutzerbezogenen Informationen:</strong> Die Verarbeitung von "Profilen mit
-              nutzerbezogenen Informationen", bzw. kurz "Profilen" umfasst jede Art der automatisierten Verarbeitung personenbezogener
+              <strong>Profile mit nutzerbezogenen Informationen:</strong> Die Verarbeitung von „Profilen mit
+              nutzerbezogenen Informationen“, bzw. kurz „Profilen“ umfasst jede Art der automatisierten Verarbeitung personenbezogener
               Daten...
             </li>
             <li>
@@ -683,12 +683,12 @@ function Datenschutz() {
               Auswertung der Besucherströme eines Onlineangebotes...
             </li>
             <li>
-              <strong>Verantwortlicher:</strong> Als "Verantwortlicher" wird die natürliche oder juristische Person,
+              <strong>Verantwortlicher:</strong> Als „Verantwortlicher“ wird die natürliche oder juristische Person,
               Behörde, Einrichtung oder andere Stelle, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der
               Verarbeitung von personenbezogenen Daten entscheidet, bezeichnet.
             </li>
             <li>
-              <strong>Verarbeitung:</strong> "Verarbeitung" is jeder mit oder ohne Hilfe automatisierter Verfahren
+              <strong>Verarbeitung:</strong> „Verarbeitung“ ist jeder mit oder ohne Hilfe automatisierter Verfahren
               ausgeführte Vorgang oder jede solche Vorgangsreihe im Zusammenhang mit personenbezogenen Daten...
             </li>
             <li>

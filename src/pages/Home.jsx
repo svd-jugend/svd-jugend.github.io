@@ -54,11 +54,11 @@ function Home() {
           </div>
           <div className="info-box">
             <dt>Wo</dt>
-            <dd>Altes Rathaus 1<br /><span className="info-sub">Dettingen/Erms</span></dd>
+            <dd>Altes Rathaus<br /><span className="info-sub">Hülbener Straße 1, Dettingen/Erms</span></dd>
           </div>
-          <div className="info-box info-box--coral">
+          <div className="info-box">
             <dt>Wer</dt>
-            <dd>Alle von 6 bis 18<br /><span className="info-sub">Einsteiger und Turnierspieler</span></dd>
+            <dd>Alle von <span className="nowrap">6 bis 18</span><br /><span className="info-sub">Einsteiger und Turnierspieler</span></dd>
           </div>
         </dl>
       </section>

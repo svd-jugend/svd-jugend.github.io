@@ -57,7 +57,7 @@ test('Info-Leiste', () => {
   const dl = container.querySelector('dl');
   for (const t of [
     'Wann', 'Freitags 18:00 – 19:30', 'außer in den Schulferien',
-    'Wo', 'Altes Rathaus 1', 'Dettingen/Erms',
+    'Wo', 'Altes Rathaus', 'Hülbener Straße 1, Dettingen/Erms',
     'Wer', 'Alle von 6 bis 18', 'Einsteiger und Turnierspieler',
   ]) {
     expect(dl).toHaveTextContent(t);
@@ -94,4 +94,11 @@ test('entfernte Inhalte', () => {
   expect(screen.queryByText(/Steinitz/)).toBeNull();
   expect(screen.queryByText(/Leitbild/)).toBeNull();
   expect(screen.queryByText(/Was wir bieten/)).toBeNull();
+});
+
+test('alle drei Info-Boxen sehen gleich aus, keine rot hinterlegt', () => {
+  const { container } = renderHome();
+  const boxes = [...container.querySelectorAll('.info-grid > div')];
+  expect(boxes).toHaveLength(3);
+  for (const box of boxes) expect(box.className).toBe('info-box');
 });

@@ -26,3 +26,24 @@ test('Datenschutz: Verantwortlicher vollständig, neue Adresse, kein Gmail mehr'
     'mailto:jugend@schach-dettingen.de'
   );
 });
+
+test('Datenschutz beschreibt den aktuellen Stand: Azure statt GitHub Pages, keine CDNs, kein Einwilligungs-Häkchen', () => {
+  const { container } = render(
+    <MemoryRouter future={future}>
+      <Datenschutz />
+    </MemoryRouter>
+  );
+  const text = container.textContent;
+  expect(text).not.toMatch(/GitHub Pages/);
+  expect(text).toContain('Microsoft Azure Static Web Apps');
+  expect(text).toContain('Microsoft Ireland Operations Limited');
+  expect(text).not.toMatch(/jQuery|Popper|Bootstrap|CDN/);
+  expect(text).not.toContain('Bestätigung der Datenschutzhinweise');
+  expect(text).toContain('Stand: 13. Dezember 2026');
+  expect(text).toContain('chess.js): Die von uns verwendeten');
+  expect(text).toContain('40599 Düsseldorf; Datenschutzerklärung:');
+  expect(screen.getByRole('link', { name: 'Datenschutzerklärung von Microsoft' })).toHaveAttribute(
+    'href',
+    'https://www.microsoft.com/de-de/privacy/privacystatement'
+  );
+});
