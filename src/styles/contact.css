@@ -1,0 +1,135 @@
+/* Kontaktseite, Karte, Formular, reCAPTCHA, SweetAlert-Popup */
+
+/* ── Kontaktdaten ── */
+.contact-label {
+  margin: 1.5rem 0 .5rem;
+}
+.contact-address {
+  font-style: normal;
+  color: var(--text);
+  line-height: 1.6;
+}
+.email-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.email-protection {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ── Karte ── */
+.map-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: .75rem;
+}
+#map {
+  height: clamp(320px, 40vw, 480px);
+  border-radius: .75rem;
+}
+.leaflet-container {
+  font-size: .875rem;
+  font-family: var(--font-body);
+}
+.leaflet-popup-content {
+  font-size: 1rem;
+  color: var(--bg);
+}
+.leaflet-control-attribution {
+  font-size: .875rem;
+}
+
+/* ── Formular ── */
+.contact-form-wrap {
+  margin-top: 3rem;
+}
+.contact-form-wrap .eyebrow {
+  margin-bottom: 1.5rem;
+}
+.contact-form-premium {
+  display: grid;
+  gap: 1rem;
+}
+.form-group-floating {
+  position: relative;
+}
+.form-input-floating {
+  display: block;
+  width: 100%;
+  padding: 1.4rem 1rem .6rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--line-strong);
+  border-radius: .75rem;
+  color: var(--text-strong);
+  color-scheme: dark;
+  caret-color: var(--lime);
+  font: inherit;
+  transition: box-shadow .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+textarea.form-input-floating {
+  min-height: 9rem;
+  resize: vertical;
+}
+.form-input-floating:focus {
+  /* transparent statt none: in Windows-Kontrastmodus bleibt ein Ring sichtbar */
+  outline: 3px solid transparent;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px var(--lime);
+}
+.form-label-floating {
+  position: absolute;
+  top: 1.05rem;
+  left: 1rem;
+  right: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: top .2s var(--ease-out), font-size .2s var(--ease-out), color .2s var(--ease-out);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.form-input-floating:focus + .form-label-floating,
+.form-input-floating:not(:placeholder-shown) + .form-label-floating {
+  top: .35rem;
+  font-size: .875rem;
+  color: var(--lime);
+}
+.form-group-recaptcha {
+  margin: .5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.contact-submit {
+  width: 100%;
+}
+.contact-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* ── SweetAlert-Popup ── */
+.swal2-popup {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 1.5rem;
+  font-family: var(--font-body);
+}
+.swal2-title {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+}
+.swal2-html-container {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input-floating,
+  .form-label-floating {
+    transition: none;
+  }
+}

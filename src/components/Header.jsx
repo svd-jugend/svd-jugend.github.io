@@ -1,81 +1,41 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import logo from '../../assets/logo.png';
+import { Link, NavLink } from 'react-router-dom';
+// verkleinerte Kopie (208 px) von logo.png; angezeigt wird es mit 48–68 px
+import logo from '../../assets/logo-208.png';
+
+const links = [
+  { to: '/', label: 'Start', end: true },
+  { to: '/training', label: 'Training' },
+  { to: '/ueber_uns', label: 'Über uns' },
+  { to: '/warumschach', label: 'Warum Schach?' },
+  { to: '/kontakt', label: 'Kontakt', cta: true },
+];
 
 function Header() {
   return (
-    <header className="site-header-custom">
-      <div className="container header-custom-content">
-        <div className="logo-container-custom">
-          <img src={logo} alt="Schachclub Dettingen/Erms Logo" className="logo-custom" />
-        </div>
-        <div className="header-main-content-custom">
-          <div className="welcome-text-block-custom">
-            <h1>Willkommen bei der Jugendabteilung</h1>
-            <p className="subtitle-custom">SV Dettingen / Erms e.V.</p>
-          </div>
-          <nav className="navigation-custom" aria-label="Hauptnavigation">
-            <ul>
-              <li>
-                <NavLink
-                  to="/"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                  end
-                >
-                  Startseite
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/training"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Training
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/ueber_uns"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Über Uns
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/warumschach"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Warum Schach?
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/kontakt"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Kontakt
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/datenschutz"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Datenschutz
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/impressum"
-                  className={({ isActive }) => isActive ? 'active' : ''}
-                >
-                  Impressum
-                </NavLink>
-              </li>
-            </ul>
-          </nav>
-        </div>
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link
+          to="/"
+          className="logo-badge"
+          aria-label="Startseite – Schachverein Dettingen/Erms e.V."
+        >
+          <img src={logo} alt="Logo Schachverein Dettingen/Erms e.V." width="68" height="68" />
+        </Link>
+        <nav aria-label="Hauptnavigation" className="site-nav">
+          {links.map(({ to, label, end, cta }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                [cta ? 'nav-cta' : '', isActive ? 'active' : ''].filter(Boolean).join(' ')
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   );

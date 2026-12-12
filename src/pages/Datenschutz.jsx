@@ -7,7 +7,7 @@ function Datenschutz() {
       <div className="page-hero">
         <div className="container">
           <p className="eyebrow">Rechtliches</p>
-          <h1>Datenschutzerklärung</h1>
+          <h1>Daten&shy;schutz&shy;erklärung</h1>
         </div>
       </div>
       <div className="page-wrapper legal-page">
@@ -54,17 +54,16 @@ function Datenschutz() {
           <h2 id="m3">Verantwortlicher</h2>
           <p>
             <strong>SV Dettingen/Erms e.V.</strong><br />
-            [Straße Hausnummer des Vereins]<br />
-            [PLZ Ort des Vereins]<br />
+            Lessingweg 3<br />
+            72581 Dettingen/Erms
           </p>
           <p>
             <strong>Ansprechpartner für Datenschutzangelegenheiten dieser Jugendwebseite:</strong><br />
-            Tim Winterstein<br />
-            Jusistraße 9<br />
-            72581 Dettingen
+            Tim Winterstein
           </p>
-          <p>E-Mail-Adresse (Jugend): <a href="mailto:svd.jugendschach@gmail.com">svd.jugendschach@gmail.com</a></p>
-          <p>Impressum: <Link to="/impressum">svd-jugend.github.io/impressum.html</Link></p>
+          <p>E-Mail-Adresse (Jugend): <a href="mailto:jugend@schach-dettingen.de">jugend@schach-dettingen.de</a></p>
+          <p>E-Mail-Adresse (Hauptverein): <a href="mailto:info@schach-dettingen.de">info@schach-dettingen.de</a></p>
+          <p>Impressum: <Link to="/impressum">Impressum</Link></p>
         </section>
 
         <section>
@@ -160,7 +159,7 @@ function Datenschutz() {
         </section>
 
         <section>
-          <h2 id="m27">Sicherheitsmaßnahmen</h2>
+          <h2 id="m27">Sicherheits&shy;maßnahmen</h2>
           <p>
             Wir treffen nach Maßgabe der gesetzlichen Vorgaben unter Berücksichtigung des Stands der Technik, der
             Implementierungskosten und der Art, des Umfangs, der Umstände und der Zwecke der Verarbeitung sowie der
@@ -453,8 +452,8 @@ function Datenschutz() {
               Löschung ausgenommen.
             </li>
             <li>
-              <strong>E-Mail-Versand und -Hosting (z.B. über Gmail für svd.jugendschach@gmail.com): </strong>Die von
-              uns für die E-Mail-Kommunikation genutzten Dienste (z.B. Google Mail) umfassen ebenfalls den Versand, den Empfang sowie
+              <strong>E-Mail-Versand und -Hosting (für jugend@schach-dettingen.de und info@schach-dettingen.de): </strong>Die von
+              uns für die E-Mail-Kommunikation genutzten Dienste umfassen ebenfalls den Versand, den Empfang sowie
               die Speicherung von E-Mails. Zu diesen Zwecken werden die Adressen der Empfänger sowie Absender als auch weitere
               Informationen betreffend den E-Mailversand (z.&nbsp;B. die beteiligten Provider) sowie die Inhalte der jeweiligen
               E-Mails verarbeitet. Die vorgenannten Daten können ferner zu Zwecken der Erkennung von SPAM verarbeitet werden. Wir bitten
@@ -462,8 +461,8 @@ function Datenschutz() {
               Ende-zu-Ende-Verschlüsselung wird verwendet. Im Regelfall werden E-Mails zwar auf dem Transportweg verschlüsselt,
               aber nicht auf den Servern, von denen sie abgesendet und empfangen werden. Wir können daher für den Übertragungsweg
               der E-Mails zwischen dem Absender und dem Empfang auf unserem Server bzw. dem Server unseres E-Mail-Providers keine
-              Verantwortung übernehmen; <strong>Dienstanbieter (Beispiel):</strong> Google Ireland Limited (für Gmail);
-              <strong>Datenschutzerklärung:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO), bei Vertragsanbahnung oder -erfüllung Art. 6 Abs. 1 lit. b) DSGVO.
+              Verantwortung übernehmen; <strong>Dienstanbieter:</strong> wint.global GmbH, In der Steele 35, 40599 Düsseldorf;
+              <strong>Datenschutzerklärung:</strong> <a href="https://wint.global/datenschutzerklaerung/" target="_blank" rel="noopener noreferrer">https://wint.global/datenschutzerklaerung/</a>; <strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO), bei Vertragsanbahnung oder -erfüllung Art. 6 Abs. 1 lit. b) DSGVO.
             </li>
           </ul>
         </section>

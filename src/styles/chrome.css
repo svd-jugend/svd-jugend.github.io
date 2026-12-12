@@ -1,0 +1,144 @@
+/* Header, Navigation, Footer, .page-hero */
+
+/* Skip-Link: unsichtbar, bis er per Tab den Fokus bekommt */
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .8rem 1.4rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 2rem));
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--text-strong);
+}
+/* Sprungziel: bekommt per Skip-Link den Fokus, braucht aber keinen Ring */
+#main:focus { outline: none; }
+
+.logo-badge {
+  display: inline-flex;
+  background: #fff;
+  border-radius: 1rem;
+  padding: .4rem;
+  flex-shrink: 0;
+}
+.logo-badge img {
+  display: block;
+  width: 68px;
+  height: auto;
+}
+.logo-badge--small {
+  border-radius: .8rem;
+  padding: .3rem;
+}
+.logo-badge--small img {
+  width: 48px;
+}
+
+.site-header {
+  padding-block: 1.6rem;
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2vw, 2rem);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-strong);
+  text-decoration: none;
+  transition: color .15s ease, background-color .15s ease;
+}
+.site-nav a:hover {
+  color: var(--lime);
+}
+.site-nav a.active {
+  color: var(--lime);
+}
+.site-nav a.nav-cta {
+  border: 2px solid var(--lime);
+  border-radius: 999px;
+  padding: .6rem 1.2rem;
+  color: var(--lime);
+}
+.site-nav a.nav-cta:hover,
+.site-nav a.nav-cta.active {
+  background: var(--lime);
+  color: var(--bg);
+}
+
+@media (max-width: 759px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+  }
+  .logo-badge img {
+    width: 56px;
+  }
+  .site-nav {
+    flex-basis: 100%;
+    gap: .25rem 1.25rem;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  color: var(--muted-2);
+  font-size: 1rem;
+}
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted-2);
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--lime);
+}
+.footer-copy {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.page-hero {
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
+}
+.page-hero .eyebrow {
+  color: var(--coral);
+}
+.page-hero h1 {
+  font-size: var(--fs-h1);
+  max-width: 18ch;
+}

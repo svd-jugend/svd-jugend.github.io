@@ -1,0 +1,145 @@
+/* Startseite: Hero, Info-Leiste, „In 3 Zügen dabei“, WhatsApp-Box, Lade-Animation */
+
+.dot-lime { color: var(--lime); }
+.dot-coral { color: var(--coral); }
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding-block: var(--space-section);
+}
+/* Textspalte wächst stärker, damit „um 18 Uhr.“ bei 1920 px in einer Zeile bleibt */
+.hero-text { flex: 1.6 1 560px; min-width: 0; }
+.hero-board { flex: 1 1 420px; min-width: 0; }
+.hero-text h1 { margin-block: 1.25rem 2rem; }
+.hero-lead {
+  color: var(--muted);
+  max-width: 34rem;
+  font-size: 1.1em;
+  margin: 0 0 2rem;
+}
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+.board-hint {
+  color: var(--muted-2);
+  font-size: 0.95rem;
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+/* Lade-Animation */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(20px) scale(.96); }
+}
+.anim-in { animation: pop .7s var(--ease-out) both; }
+.anim-in.d2 { animation-delay: 150ms; }
+.anim-in.d3 { animation-delay: 300ms; }
+
+/* Abschnitte darunter */
+.home-section { padding-block: var(--space-section); }
+/* Abschnitte stapeln: Abstand nur einmal, nicht Unterkante + Oberkante */
+.hero + .home-section,
+.home-section + .home-section { padding-top: 0; }
+.home-section > h2 { margin: 0 0 2.5rem; }
+
+/* Info-Leiste */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+}
+.info-box {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+.info-box dt {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--lime);
+  text-transform: uppercase;
+  margin: 0 0 .75rem;
+}
+.info-box dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--text-strong);
+  margin: 0;
+}
+.info-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--muted-2);
+}
+.info-box--coral { background: var(--coral); border-color: var(--coral); }
+.info-box--coral dt,
+.info-box--coral dd,
+.info-box--coral .info-sub { color: var(--bg); }
+.info-box--coral dd { font-weight: 800; }
+
+/* In 3 Zügen dabei */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+.step { border-top: 3px solid currentColor; padding-top: 1.5rem; }
+.step--lime { color: var(--lime); }
+.step--coral { color: var(--coral); }
+.step-move {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.step h3 { color: var(--text-strong); margin: 0 0 .5rem; }
+.step p { color: var(--muted); margin: 0; }
+
+/* WhatsApp-Box */
+.whatsapp-box {
+  background: var(--surface);
+  border-radius: 1.5rem;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+}
+.whatsapp-text { flex: 1 1 320px; min-width: 0; }
+.whatsapp-text h2 { font-size: clamp(1.8rem, 1rem + 2vw, 3rem); margin: .75rem 0 1rem; }
+.whatsapp-text p:last-child { color: var(--muted); margin: 0; max-width: 34rem; }
+.whatsapp-qrs { display: flex; flex-wrap: wrap; gap: 2rem; }
+.qr-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+.qr-link:hover { color: var(--lime); }
+.qr-link img {
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  padding: .5rem;
+  border-radius: .8rem;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-in { animation: none; opacity: 1; transform: none; }
+}

@@ -4,13 +4,13 @@ import { Link } from 'react-router-dom';
 function NotFound() {
   return (
     <>
-      <div className="page-hero" style={{ minHeight: '60vh', display: 'flex', alignItems: 'center' }}>
+      <div className="page-hero page-hero--tall">
         <div className="container">
           <p className="eyebrow">Fehler 404</p>
-          <h1 style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', letterSpacing: '-0.03em' }}>
+          <h1>
             Nicht gefunden.
           </h1>
-          <p style={{ color: 'var(--color-text-subtle)', marginTop: '1.25rem', marginBottom: '2rem', maxWidth: '480px' }}>
+          <p className="notfound-text">
             Die gesuchte Seite konnte nicht gefunden werden. Überprüfe die URL
             oder kehre zur Startseite zurück.
           </p>

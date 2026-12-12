@@ -2,13 +2,15 @@ import React from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import logoKeinText from '../../assets/logo_keintext.png';
+// lokal aus dem leaflet-Paket statt von cdnjs: keine externe Anfrage
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 
 const customIcon = new L.Icon({
     iconUrl: logoKeinText,
     iconSize: [51, 51],
     iconAnchor: [25, 51], // Center horizontally and align bottom anchor
     popupAnchor: [0, -51], // Align popup above the icon
-    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+    shadowUrl: markerShadow,
     shadowSize: [41, 41]
 });
 
