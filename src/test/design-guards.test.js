@@ -168,3 +168,10 @@ test('alte Gmail-Adresse kommt im Quellcode nicht mehr vor', () => {
   const hits = files.filter((f) => read(f).includes('svd.jugendschach@gmail.com'))
   expect(hits).toEqual([])
 })
+
+test('reCAPTCHA-Websiteschlüssel steht nur in src/config.js', () => {
+  const keyPattern = /6L[A-Za-z0-9_-]{38}/
+  const hits = jsxFiles('src').filter((f) => keyPattern.test(read(f)))
+  expect(hits).toEqual([])
+  expect(read('src/config.js')).toMatch(keyPattern)
+})

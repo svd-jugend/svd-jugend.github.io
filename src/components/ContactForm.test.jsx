@@ -3,8 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Swal from 'sweetalert2';
 import ContactForm from './ContactForm';
-
-const SITEKEY = '6Lf8alMrAAAAABxmzBloUpWH334Vue_LKxZnnLEA';
+import { RECAPTCHA_SITE_KEY as SITEKEY } from '../config';
 const SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbw0HUgTyVAHoTYpFuQtT_nxdrBnaQ60HOoEi_MOu_T5fOx_JYl59_YwP5Yyz-s7sWi0cA/exec';
 

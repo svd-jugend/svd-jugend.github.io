@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
+import { RECAPTCHA_SITE_KEY } from '../config';
 
 function EmailProtection() {
   const [isVerified, setIsVerified] = useState(false);
@@ -14,7 +15,7 @@ function EmailProtection() {
     <span className="email-protection">
       {!isVerified ? (
         <ReCAPTCHA
-          sitekey="6Lf8alMrAAAAABxmzBloUpWH334Vue_LKxZnnLEA"
+          sitekey={RECAPTCHA_SITE_KEY}
           theme="dark"
           onChange={handleCaptchaChange}
         />

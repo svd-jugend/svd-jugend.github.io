@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
+import { RECAPTCHA_SITE_KEY } from '../config';
 import Swal from 'sweetalert2';
 
 function ContactForm() {
@@ -134,7 +135,7 @@ function ContactForm() {
         <div className="form-group form-group-recaptcha">
           <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey="6Lf8alMrAAAAABxmzBloUpWH334Vue_LKxZnnLEA"
+            sitekey={RECAPTCHA_SITE_KEY}
             theme="dark"
           />
         </div>
