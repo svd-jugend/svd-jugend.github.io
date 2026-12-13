@@ -7,6 +7,14 @@ import { fillAntrag } from '../lib/antrag';
 vi.mock('../lib/antrag', () => ({
   fillAntrag: vi.fn(async () => new Uint8Array([37, 80, 68, 70])),
 }));
+vi.mock('../lib/bankLookup', () => ({
+  lookupBank: vi.fn(async (iban) =>
+    ({
+      DE02120300000000202051: { bic: 'BYLADEM1001', name: 'Deutsche Kreditbank Berlin' },
+      DE11640500000000000000: { bic: 'SOLADES1REU', name: 'Kreissparkasse Reutlingen' },
+    })[iban.replace(/\s/g, '')] ?? null
+  ),
+}));
 
 const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 const TEST_IBAN = 'DE02120300000000202051';
@@ -105,4 +113,35 @@ test('mit gültigen Angaben wird der Antrag ausgefüllt und heruntergeladen', as
   expect(data.datum).toBeInstanceOf(Date);
   expect(URL.createObjectURL).toHaveBeenCalled();
   await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/ausdrucken, unterschreiben/i));
+});
+
+test('BIC und Bank werden nach gültiger IBAN automatisch ausgefüllt', async () => {
+  const user = userEvent.setup();
+  renderPage();
+  await user.type(screen.getByLabelText('IBAN'), 'DE02 1203 0000 0000 2020 51');
+  await waitFor(() => expect(screen.getByLabelText(/^BIC/)).toHaveValue('BYLADEM1001'));
+  expect(screen.getByLabelText(/^Bank/)).toHaveValue('Deutsche Kreditbank Berlin');
+});
+
+test('selbst eingetragene BIC und Bank werden nicht überschrieben', async () => {
+  const user = userEvent.setup();
+  renderPage();
+  await user.type(screen.getByLabelText(/^BIC/), 'EIGENEBIC');
+  await user.type(screen.getByLabelText(/^Bank/), 'Meine Bank');
+  await user.type(screen.getByLabelText('IBAN'), TEST_IBAN);
+  await new Promise((r) => setTimeout(r, 50));
+  expect(screen.getByLabelText(/^BIC/)).toHaveValue('EIGENEBIC');
+  expect(screen.getByLabelText(/^Bank/)).toHaveValue('Meine Bank');
+});
+
+test('neue IBAN einer anderen Bank ersetzt die automatisch eingetragenen Werte', async () => {
+  const user = userEvent.setup();
+  renderPage();
+  const iban = screen.getByLabelText('IBAN');
+  await user.type(iban, TEST_IBAN);
+  await waitFor(() => expect(screen.getByLabelText(/^BIC/)).toHaveValue('BYLADEM1001'));
+  await user.clear(iban);
+  await user.type(iban, 'DE11640500000000000000');
+  await waitFor(() => expect(screen.getByLabelText(/^BIC/)).toHaveValue('SOLADES1REU'));
+  expect(screen.getByLabelText(/^Bank/)).toHaveValue('Kreissparkasse Reutlingen');
 });

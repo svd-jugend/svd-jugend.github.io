@@ -1,7 +1,8 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { isMinor, isValidGermanIban, normalizeIban } from '../lib/antragHelpers';
+import { lookupBank } from '../lib/bankLookup';
 import aufnahmeantragPdf from '../../assets/downloads/Aufnahmeantrag_SV_Dettingen.pdf';
 import satzungPdf from '../../assets/downloads/Satzung_SV_Dettingen.pdf';
 
@@ -78,6 +79,32 @@ function Mitgliedsantrag() {
     ibanTouched && data.iban && !isValidGermanIban(data.iban)
       ? 'Die IBAN stimmt nicht. Bitte prüfe sie noch einmal (22 Zeichen, beginnt mit DE).'
       : '';
+
+  // BIC und Bank aus der IBAN ergänzen. Selbst Eingetragenes bleibt stehen:
+  // überschrieben wird nur ein leeres Feld oder ein Wert, den wir selbst eingesetzt haben.
+  const autoBank = useRef({ bic: '', kreditinstitut: '' });
+  useEffect(() => {
+    if (!isValidGermanIban(data.iban)) return undefined;
+    let cancelled = false;
+    lookupBank(data.iban)
+      .then((bank) => {
+        if (cancelled || !bank) return;
+        const before = autoBank.current;
+        const next = { bic: bank.bic, kreditinstitut: bank.name };
+        autoBank.current = next;
+        setData((prev) => {
+          const update = {};
+          for (const key of ['bic', 'kreditinstitut']) {
+            if (!prev[key] || prev[key] === before[key]) update[key] = next[key];
+          }
+          return { ...prev, ...update };
+        });
+      })
+      .catch(() => {}); // ohne Tabelle trägt man BIC und Bank eben selbst ein
+    return () => {
+      cancelled = true;
+    };
+  }, [data.iban]);
 
   const set = (name) => (event) => {
     const { type, checked, value } = event.target;
