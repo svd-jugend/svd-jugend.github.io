@@ -10,6 +10,7 @@ import UeberUns from './pages/UeberUns';
 import WarumSchach from './pages/WarumSchach';
 import Datenschutz from './pages/Datenschutz';
 import Impressum from './pages/Impressum';
+import Mitgliedsantrag from './pages/Mitgliedsantrag';
 import NotFound from './pages/NotFound';
 
 // Kontakt bringt Leaflet, reCAPTCHA und SweetAlert mit: erst laden, wenn die Seite aufgerufen wird
@@ -67,6 +68,7 @@ function App() {
               </ChunkErrorBoundary>
             }
           />
+          <Route path="/mitgliedsantrag" element={<Mitgliedsantrag />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
           <Route path="/impressum" element={<Impressum />} />
           <Route path="*" element={<NotFound />} />

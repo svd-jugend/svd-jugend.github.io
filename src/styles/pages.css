@@ -332,6 +332,9 @@
   }
 }
 
+/* Mitglied werden: Abstand zwischen Schritten und Download-Knopf */
+.membership-steps { margin-block: 2rem 2.5rem; }
+
 /* ── Bild ── */
 .reveal-image-wrapper {
   overflow: hidden;
@@ -348,4 +351,154 @@
 @keyframes image-wipe {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0); }
+}
+
+/* ── Mitglied werden (Training) ── */
+.membership-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Online-Aufnahmeantrag ── */
+.antrag-page {
+  max-width: 56rem;
+}
+.antrag-intro {
+  margin-bottom: 2.5rem;
+}
+.antrag-privacy {
+  color: var(--muted);
+  border-left: 3px solid var(--lime);
+  padding-left: 1rem;
+  margin: 0;
+}
+.antrag-privacy strong {
+  color: var(--text-strong);
+}
+.antrag-form {
+  display: grid;
+  gap: 1.5rem;
+}
+.antrag-fieldset {
+  margin: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.antrag-fieldset legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem);
+  color: var(--text-strong);
+}
+.antrag-fieldset legend + * {
+  clear: left;
+}
+.antrag-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: .5rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--bg);
+  font-size: 1rem;
+  vertical-align: .1em;
+}
+.antrag-fieldset p {
+  margin: 0 0 1rem;
+}
+.antrag-hint {
+  color: var(--muted);
+  font-size: .95em;
+}
+.antrag-optional {
+  color: var(--muted-2);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 400;
+}
+.antrag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+.antrag-minor {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.antrag-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+.antrag-check input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: .2em;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+.antrag-check input:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+.antrag-radios {
+  margin: 1.5rem 0 1rem;
+}
+.antrag-error {
+  margin: .4rem 0 0;
+  color: var(--coral);
+  font-size: .95rem;
+}
+.form-input-floating[aria-invalid='true'] {
+  border-color: var(--coral);
+}
+/* Datumsfelder zeigen immer ein Muster (TT.MM.JJJJ): Beschriftung bleibt oben */
+.form-group-floating--fixed .form-label-floating {
+  top: .35rem;
+  font-size: .875rem;
+  color: var(--lime);
+}
+.antrag-submit {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+}
+.antrag-submit .btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+.antrag-submit p {
+  margin: 0;
+}
+.antrag-status:empty {
+  display: none;
+}
+.antrag-status {
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  outline: none;
+}
+.antrag-status--done {
+  background: rgba(200, 245, 96, .12);
+  border: 1px solid var(--lime);
+  color: var(--text-strong);
+}
+.antrag-status--error {
+  background: rgba(255, 107, 87, .12);
+  border: 1px solid var(--coral);
+}
+.antrag-status--working {
+  color: var(--muted);
 }

@@ -29,7 +29,8 @@ test('Impressum nennt Anschrift, Vorstand, Register und Kontakt', () => {
   const { container } = render(<Impressum />);
   const text = container.textContent;
   expect(text).toContain('Lessingweg 3');
-  expect(text).toContain('Phillip Schmid (1. Vorsitzender)');
+  expect(text).toContain('Philipp Schmid (1. Vorsitzender)');
+  expect(text).not.toContain('Phillip');
   expect(text).toContain('Amtsgericht Stuttgart');
   expect(text).toContain('VR 360520');
   expect(screen.getByRole('link', { name: 'jugend@schach-dettingen.de' })).toHaveAttribute('href', 'mailto:jugend@schach-dettingen.de');

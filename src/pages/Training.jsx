@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReveal } from '../hooks/useReveal';
 import { pieceSrc } from '../components/pieces';
+import aufnahmeantragPdf from '../../assets/downloads/Aufnahmeantrag_SV_Dettingen.pdf';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 function Training() {
@@ -139,6 +140,62 @@ function Training() {
                       </Link> an.
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="editorial-divider reveal-element" ref={useReveal()} />
+
+          {/* ── Mitglied werden ── */}
+          <section id="mitglied-werden" className="content-section reveal-element" ref={useReveal()}>
+            <div className="editorial-grid">
+              <div className="grid-left">
+                <h2>Mitglied werden</h2>
+                <div className="section-rule" />
+                <p className="eyebrow">In 3 Schritten</p>
+              </div>
+              <div className="grid-right">
+                <p className="section-lead">
+                  Hat es dir beim Probetraining gefallen? Dann werde Mitglied im SV Dettingen/Erms e.V. Der Jahresbeitrag
+                  beträgt <strong className="nowrap">45 € für Kinder und Jugendliche</strong>.
+                </p>
+
+                <div className="numbered-grid membership-steps">
+                  <div className="numbered-item">
+                    <div className="numbered-num">01</div>
+                    <div className="numbered-content">
+                      <h3>Ausprobieren</h3>
+                      <p>Komm freitags zum kostenlosen Probetraining und schau, ob es dir Spaß macht.</p>
+                    </div>
+                  </div>
+                  <div className="numbered-item">
+                    <div className="numbered-num">02</div>
+                    <div className="numbered-content">
+                      <h3>Antrag ausfüllen</h3>
+                      <p>Füll den Aufnahmeantrag online aus oder lade ihn leer herunter. Bei Kindern und Jugendlichen unterschreibt ein Elternteil.</p>
+                    </div>
+                  </div>
+                  <div className="numbered-item numbered-item--wide">
+                    <div className="numbered-num">03</div>
+                    <div className="numbered-content">
+                      <h3>Abgeben und loslegen</h3>
+                      <p>Bring den Antrag einfach zum Training mit. Der Beitrag wird einmal im Jahr per Lastschrift eingezogen.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="membership-actions">
+                  <Link to="/mitgliedsantrag" className="btn btn-primary">
+                    Antrag online ausfüllen
+                  </Link>
+                  <a
+                    href={aufnahmeantragPdf}
+                    className="btn btn-secondary"
+                    download="Aufnahmeantrag_SV_Dettingen.pdf"
+                  >
+                    Leeren Aufnahmeantrag herunterladen (PDF)
+                  </a>
                 </div>
               </div>
             </div>

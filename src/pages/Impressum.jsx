@@ -26,7 +26,7 @@ function Impressum() {
 
           <dl>
             <dt>Vertreten durch (Vorstand des Hauptvereins):</dt>
-            <dd>Phillip Schmid (1. Vorsitzender)</dd>
+            <dd>Philipp Schmid (1. Vorsitzender)</dd>
 
             <dt>Ansprechpartner Jugendabteilung Schach:</dt>
             <dd>Tim Winterstein (Jugendleiter)</dd>

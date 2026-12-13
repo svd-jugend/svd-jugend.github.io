@@ -69,3 +69,18 @@ test('Elternfrage zu den Kosten', async () => {
   await userEvent.click(q);
   expect(document.getElementById(q.getAttribute('aria-controls'))).toHaveTextContent('45 € im Jahr');
 });
+
+test('Mitglied werden: drei Schritte und Aufnahmeantrag zum Herunterladen', () => {
+  renderTraining();
+  expect(screen.getByRole('heading', { level: 2, name: 'Mitglied werden' })).toBeInTheDocument();
+  const link = screen.getByRole('link', { name: /Aufnahmeantrag herunterladen/ });
+  expect(link.getAttribute('href')).toMatch(/Aufnahmeantrag.*\.pdf$/);
+  expect(link).toHaveAttribute('download');
+  expect(screen.getByText(/45 € für Kinder und Jugendliche/)).toBeInTheDocument();
+});
+
+test('Mitglied werden: Antrag kann online ausgefüllt werden', () => {
+  renderTraining();
+  const online = screen.getByRole('link', { name: /Antrag online ausfüllen/ });
+  expect(online).toHaveAttribute('href', '/mitgliedsantrag');
+});

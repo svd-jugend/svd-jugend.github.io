@@ -127,6 +127,48 @@ function UeberUns() {
             </div>
           </section>
 
+          <div className="editorial-divider reveal-element" ref={useReveal()} />
+
+          {/* ── Sektion 4: Kinderschutz ── */}
+          <section id="kinderschutz" className="content-section reveal-element" ref={useReveal()}>
+            <div className="editorial-grid">
+              <div className="grid-left">
+                <h2>Kinderschutz</h2>
+              </div>
+              <div className="grid-right">
+                <p className="lead">
+                  Bei uns sollen sich alle Kinder und Jugendlichen sicher und wohlfühlen.
+                </p>
+                <p>
+                  Wir gehen respektvoll miteinander um – im Training, bei Turnieren und überall, wo wir als Verein
+                  unterwegs sind. Niemand muss sich etwas gefallen lassen, das sich nicht gut anfühlt.
+                </p>
+                <p>
+                  Wenn dich etwas bedrückt, dir etwas komisch vorkommt oder jemand deine Grenzen nicht respektiert,
+                  kannst du dich jederzeit vertraulich an uns wenden. Das gilt genauso für Eltern.
+                </p>
+
+                <div className="detail-table">
+                  <div className="detail-row">
+                    <div className="detail-label">Ansprechperson</div>
+                    <div className="detail-value">
+                      <strong>Tim Winterstein</strong>, Jugendleiter – persönlich beim Training oder per E-Mail an{' '}
+                      <a href="mailto:jugend@schach-dettingen.de">jugend@schach-dettingen.de</a>
+                    </div>
+                  </div>
+                  <div className="detail-row">
+                    <div className="detail-label">Hilfe außerhalb des Vereins</div>
+                    <div className="detail-value">
+                      <a href="https://www.nummergegenkummer.de/" target="_blank" rel="noopener noreferrer">Nummer gegen Kummer</a>:{' '}
+                      <strong className="nowrap">116 111</strong> – kostenlos und anonym, auch wenn du lieber mit jemandem
+                      außerhalb des Vereins sprechen möchtest.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
         </div>
       </div>
     </>
