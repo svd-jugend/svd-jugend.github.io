@@ -16,7 +16,6 @@ function Home() {
   usePageTitle();
   const infoRef = useReveal();
   const stepsRef = useReveal();
-  const puzzleRef = useReveal();
   const waRef = useReveal();
 
   return (
@@ -77,28 +76,6 @@ function Home() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="container home-section reveal-element" ref={puzzleRef} aria-labelledby="puzzle-heading">
-        <div className="feature-box puzzle-box">
-          <div className="feature-text">
-            <p className="eyebrow eyebrow--lime">Jeden Tag neu</p>
-            <h2 id="puzzle-heading">Rätsel des Tages<span className="dot-coral">.</span></h2>
-            <p>
-              Findest du den besten Zug? Die Aufgabe kommt von Lichess, der kostenlosen Schachplattform. Klick aufs Brett,
-              um sie auf lichess.org zu lösen.
-            </p>
-          </div>
-          <div className="puzzle-frame">
-            <iframe
-              src="https://lichess.org/training/frame?theme=blue&bg=dark"
-              title="Rätsel des Tages von Lichess"
-              loading="lazy"
-              width="400"
-              height="444"
-            />
-          </div>
-        </div>
       </section>
 
       <section className="container home-section reveal-element" ref={waRef} aria-labelledby="wa-heading">

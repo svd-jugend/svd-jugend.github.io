@@ -481,7 +481,7 @@ function Datenschutz() {
           </p>
           <p>
             Es ist jedoch möglich, dass von uns eingebundene Dienste von Drittanbietern (siehe unten, z.&nbsp;B. Google
-            reCAPTCHA, Google Fonts, Leaflet/OpenStreetMap-Kartenkacheln, Lichess) eigene Cookies verwenden. Für den Einsatz dieser Cookies
+            reCAPTCHA, Google Fonts, Leaflet/OpenStreetMap-Kartenkacheln) eigene Cookies verwenden. Für den Einsatz dieser Cookies
             und die damit verbundene Datenverarbeitung durch die Drittanbieter sind diese selbst verantwortlich. Bitte beachten Sie
             die entsprechenden Abschnitte zu diesen Diensten und deren Datenschutzerklärungen.
           </p>
@@ -625,17 +625,6 @@ function Datenschutz() {
               mittels der Leaflet-JS-Bibliothek ein, um unseren Standort darzustellen. Beim Laden der Karte werden Daten
               (IP-Adresse, Browserdaten) an Server der OpenStreetMap-Community bzw. Kachel-Provider übertragen. Dies dient der
               Darstellung der Karte und ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a href="https://wiki.openstreetmap.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Datenschutz</a>.
-            </li>
-            <li>
-              <strong>Lichess (Rätsel des Tages):</strong> Auf unserer Startseite binden wir die tägliche Schachaufgabe
-              von lichess.org ein. Anbieter ist Lichess.org, ein gemeinnütziger Verein nach französischem Recht,
-              350 Chemin du Pré Neuf, 38350 La Mure, Frankreich. Beim Aufruf der Startseite lädt Ihr Browser die Aufgabe
-              von den Servern von Lichess; dabei werden Ihre IP-Adresse und Browserdaten an Lichess übertragen. Lichess
-              kann dabei Sitzungs-Cookies setzen. Wer auf das Brett klickt, wechselt zu lichess.org; dort gilt die
-              Datenschutzerklärung von Lichess. Die Einbindung erfolgt auf Grundlage unseres berechtigten Interesses an
-              einem abwechslungsreichen Angebot für unsere Schachjugend (Art. 6 Abs. 1 lit. f DSGVO). Weitere
-              Informationen:{' '}
-              <a href="https://lichess.org/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Lichess</a>.
             </li>
             <li>
               <strong>JavaScript-Bibliotheken (z.&nbsp;B. React, Leaflet, SweetAlert2, chess.js):</strong>{' '}

@@ -47,16 +47,6 @@ test('Datenschutz beschreibt den aktuellen Stand: Azure statt GitHub Pages, kein
   );
 });
 
-test('Datenschutz nennt das eingebundene Lichess-Rätsel', () => {
-  const { container } = render(
-    <MemoryRouter>
-      <Datenschutz />
-    </MemoryRouter>
-  );
-  expect(container).toHaveTextContent('350 Chemin du Pré Neuf, 38350 La Mure, Frankreich');
-  expect(container.querySelector('a[href="https://lichess.org/privacy"]')).not.toBeNull();
-});
-
 test('Online-Aufnahmeantrag: Angaben werden nicht übertragen', () => {
   render(
     <MemoryRouter>

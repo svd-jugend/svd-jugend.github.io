@@ -102,10 +102,8 @@ test('alle drei Info-Boxen sehen gleich aus, keine rot hinterlegt', () => {
   for (const box of boxes) expect(box.className).toBe('info-box');
 });
 
-test('Rätsel des Tages von Lichess ist eingebunden', () => {
-  renderHome();
-  expect(screen.getByRole('heading', { level: 2, name: /Rätsel des Tages/ })).toBeInTheDocument();
-  const frame = screen.getByTitle('Rätsel des Tages von Lichess');
-  expect(frame.tagName).toBe('IFRAME');
-  expect(frame.getAttribute('src')).toMatch(/^https:\/\/lichess\.org\/training\/frame\?/);
+test('Startseite bindet kein Rätsel des Tages von Lichess mehr ein', () => {
+  const { container } = renderHome();
+  expect(screen.queryByRole('heading', { name: /Rätsel des Tages/ })).toBeNull();
+  expect(container.querySelector('iframe')).toBeNull();
 });

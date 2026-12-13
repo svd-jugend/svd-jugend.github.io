@@ -105,8 +105,7 @@
 .step p { color: var(--muted); margin: 0; }
 
 /* WhatsApp-Box */
-.whatsapp-box,
-.feature-box {
+.whatsapp-box {
   background: var(--surface);
   border-radius: 1.5rem;
   padding: clamp(2rem, 4vw, 3.5rem);
@@ -115,27 +114,10 @@
   align-items: center;
   gap: 2.5rem;
 }
-.whatsapp-text,
-.feature-text { flex: 1 1 320px; min-width: 0; }
-.whatsapp-text h2,
-.feature-text h2 { font-size: clamp(1.8rem, 1rem + 2vw, 3rem); margin: .75rem 0 1rem; }
-.whatsapp-text p:last-child,
-.feature-text p:last-child { color: var(--muted); margin: 0; max-width: 34rem; }
+.whatsapp-text { flex: 1 1 320px; min-width: 0; }
+.whatsapp-text h2 { font-size: clamp(1.8rem, 1rem + 2vw, 3rem); margin: .75rem 0 1rem; }
+.whatsapp-text p:last-child { color: var(--muted); margin: 0; max-width: 34rem; }
 
-/* Rätsel des Tages (Lichess-Widget, 400 × 444 px, wächst nicht über seine Originalgröße) */
-.puzzle-frame {
-  flex: 0 1 400px;
-  min-width: 0;
-  border-radius: 1rem;
-  overflow: hidden;
-}
-.puzzle-frame iframe {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 400 / 444;
-  border: 0;
-}
 .whatsapp-qrs { display: flex; flex-wrap: wrap; gap: 2rem; }
 .qr-link {
   display: flex;
