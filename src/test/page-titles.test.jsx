@@ -8,7 +8,6 @@ import Impressum from '../pages/Impressum'
 import Datenschutz from '../pages/Datenschutz'
 import NotFound from '../pages/NotFound'
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true }
 
 test.each([
   [Home, 'SV Dettingen/Erms Jugend – Schach für Kinder und Jugendliche'],
@@ -21,7 +20,7 @@ test.each([
 ])('%o setzt einen eigenen Tab-Titel', (Page, title) => {
   document.title = ''
   render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Page />
     </MemoryRouter>
   )

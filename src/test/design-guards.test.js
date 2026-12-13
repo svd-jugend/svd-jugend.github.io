@@ -228,9 +228,9 @@ describe('Technik rund um die Seite', () => {
     expect(existsSync(join(root, '_legacy_backup'))).toBe(false)
   })
 
-  test('Deploy nutzt actions/checkout@v4', () => {
+  test('Deploy nutzt actions/checkout@v7', () => {
     const wf = read('.github/workflows/azure-static-web-apps-nice-hill-048c58f10.yml')
-    expect(wf).toContain('actions/checkout@v4')
+    expect(wf).toContain('actions/checkout@v7')
     expect(wf).not.toContain('actions/checkout@v3')
   })
 })

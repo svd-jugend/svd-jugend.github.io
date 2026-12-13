@@ -2,11 +2,10 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Datenschutz from './Datenschutz';
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 test('Datenschutz: Verantwortlicher vollständig, neue Adresse, kein Gmail mehr', () => {
   const { container } = render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Datenschutz />
     </MemoryRouter>
   );
@@ -29,7 +28,7 @@ test('Datenschutz: Verantwortlicher vollständig, neue Adresse, kein Gmail mehr'
 
 test('Datenschutz beschreibt den aktuellen Stand: Azure statt GitHub Pages, keine CDNs, kein Einwilligungs-Häkchen', () => {
   const { container } = render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Datenschutz />
     </MemoryRouter>
   );
@@ -50,7 +49,7 @@ test('Datenschutz beschreibt den aktuellen Stand: Azure statt GitHub Pages, kein
 
 test('Datenschutz nennt das eingebundene Lichess-Rätsel', () => {
   const { container } = render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Datenschutz />
     </MemoryRouter>
   );
@@ -60,7 +59,7 @@ test('Datenschutz nennt das eingebundene Lichess-Rätsel', () => {
 
 test('Online-Aufnahmeantrag: Angaben werden nicht übertragen', () => {
   render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Datenschutz />
     </MemoryRouter>
   );

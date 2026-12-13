@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ChessBoard from './ChessBoard'
+import meridaWK from '../../assets/pieces/merida/wK.svg?url'
 
 const sq = (name) => document.querySelector(`[data-square="${name}"]`)
 const lastMoves = () =>
@@ -29,7 +30,8 @@ test('Felder sind benannt und eingefärbt', () => {
 
 test('Figurenbild kommt aus Merida', () => {
   render(<ChessBoard />)
-  expect(sq('e1').querySelector('img').getAttribute('src')).toContain('wK')
+  // kleine SVGs bettet Vite als data:-URL ein: deshalb mit der Merida-Datei selbst vergleichen
+  expect(sq('e1').querySelector('img').getAttribute('src')).toBe(meridaWK)
 })
 
 test('Klick e2 zeigt legale Ziele', async () => {

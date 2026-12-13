@@ -2,11 +2,10 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import UeberUns from './UeberUns';
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 test('Kinderschutz: Ansprechperson und Kontakt, ohne externe Hilfsangebote', () => {
   const { container } = render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <UeberUns />
     </MemoryRouter>
   );

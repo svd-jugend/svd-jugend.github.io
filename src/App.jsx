@@ -48,7 +48,7 @@ export class ChunkErrorBoundary extends React.Component {
 
 function App() {
   return (
-    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Router>
       <a className="skip-link" href="#main">Zum Inhalt springen</a>
       <Header />
       <main id="main" tabIndex={-1}>

@@ -16,7 +16,6 @@ vi.mock('../lib/bankLookup', () => ({
   ),
 }));
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 const TEST_IBAN = 'DE02120300000000202051';
 
 beforeEach(() => {
@@ -29,7 +28,7 @@ beforeEach(() => {
 
 function renderPage() {
   return render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Mitgliedsantrag />
     </MemoryRouter>
   );

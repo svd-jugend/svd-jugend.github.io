@@ -10,11 +10,10 @@ vi.mock('react-google-recaptcha', () => ({
   }),
 }));
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 function renderKontakt() {
   return render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Kontakt />
     </MemoryRouter>
   );

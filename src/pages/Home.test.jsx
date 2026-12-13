@@ -2,11 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 function renderHome() {
   return render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Home />
     </MemoryRouter>
   );

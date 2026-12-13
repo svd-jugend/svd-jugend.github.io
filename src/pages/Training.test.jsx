@@ -3,11 +3,14 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Training from './Training';
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
+// kleine SVGs bettet Vite als data:-URL ein: deshalb mit den Merida-Dateien selbst vergleichen
+const merida = import.meta.glob('../../assets/pieces/merida/*.svg', { eager: true, query: '?url', import: 'default' });
+const meridaSrc = (name) => merida[`../../assets/pieces/merida/${name}.svg`];
+
 
 function renderTraining() {
   return render(
-    <MemoryRouter future={future}>
+    <MemoryRouter>
       <Training />
     </MemoryRouter>
   );
@@ -27,7 +30,8 @@ test('Stufen-Icons sind Merida-Bilder', () => {
   const imgs = container.querySelectorAll('.chess-path-icon img');
   expect(imgs).toHaveLength(5);
   ['wP', 'wN', 'wR', 'wQ', 'wK'].forEach((p, i) => {
-    expect(imgs[i].getAttribute('src')).toContain(p);
+    expect(meridaSrc(p)).toBeTruthy();
+    expect(imgs[i].getAttribute('src')).toBe(meridaSrc(p));
   });
 });
 

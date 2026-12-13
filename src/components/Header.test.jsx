@@ -2,11 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 
-const future = { v7_startTransition: true, v7_relativeSplatPath: true };
 
 function renderHeader(path = '/training') {
   return render(
-    <MemoryRouter initialEntries={[path]} future={future}>
+    <MemoryRouter initialEntries={[path]}>
       <Header />
     </MemoryRouter>
   );
