@@ -215,7 +215,7 @@ describe('Technik rund um die Seite', () => {
 
   test('Beschreibung und Vorschau beim Teilen (WhatsApp, Google)', () => {
     expect(html).toMatch(/<meta name="description" content="[^"]{60,160}"/)
-    for (const prop of ['og:type', 'og:locale', 'og:site_name', 'og:title', 'og:description', 'og:image']) {
+    for (const prop of ['og:type', 'og:locale', 'og:site_name', 'og:title', 'og:description', 'og:image', 'og:url', 'og:image:type']) {
       expect(html, prop).toContain(`property="${prop}"`)
     }
     expect(html).toMatch(/property="og:image" content="https:\/\/[^"]+\/og-image.png"/)
