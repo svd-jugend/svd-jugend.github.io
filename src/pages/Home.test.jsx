@@ -21,7 +21,7 @@ test('Hero-Text', () => {
   renderHome();
   expect(
     screen.getByText(
-      'Schön, dass du hier bist! Lerne Schach von Grund auf, finde Freunde und spiel in unseren Jugendmannschaften – für alle von 6 bis 18.'
+      'Schön, dass du hier bist! Lerne Schach von Grund auf, finde Freunde und spiel in unseren Jugendmannschaften – für alle von 7 bis 18.'
     )
   ).toBeInTheDocument();
 });
@@ -58,7 +58,7 @@ test('Info-Leiste', () => {
   for (const t of [
     'Wann', 'Freitags 18:00 – 19:30', 'außer in den Schulferien',
     'Wo', 'Altes Rathaus', 'Hülbener Straße 1, Dettingen/Erms',
-    'Wer', 'Alle von 6 bis 18', 'Einsteiger und Turnierspieler',
+    'Wer', 'Alle von 7 bis 18', 'Einsteiger und Turnierspieler',
   ]) {
     expect(dl).toHaveTextContent(t);
   }

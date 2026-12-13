@@ -445,7 +445,7 @@
   flex: none;
   width: 1.35rem;
   height: 1.35rem;
-  margin-top: .2em;
+  margin: .2em 0 0;
   accent-color: var(--lime);
   cursor: pointer;
 }
@@ -501,4 +501,8 @@
 }
 .antrag-status--working {
   color: var(--muted);
+}
+/* Hinweis direkt unter einem Häkchen, eingerückt auf Höhe des Texts */
+.antrag-fieldset .antrag-check-note {
+  margin: -.5rem 0 1rem calc(1.35rem + .85rem);
 }

@@ -45,6 +45,13 @@ test('Seite erklärt, dass die Angaben auf dem Gerät bleiben', () => {
   expect(document.title).toBe('Aufnahmeantrag – SV Dettingen/Erms Jugend');
 });
 
+test('Vereinssatzung ist beim Häkchen verlinkt', () => {
+  renderPage();
+  const link = screen.getByRole('link', { name: /Vereinssatzung lesen/ });
+  expect(link.getAttribute('href')).toMatch(/Satzung.*\.pdf$/);
+  expect(link).toHaveAttribute('target', '_blank');
+});
+
 test('Erziehungsberechtigte erscheinen nur bei Minderjährigen, Kontoinhaber dann vorausgewählt als andere Person', async () => {
   renderPage();
   expect(screen.queryByLabelText('Erziehungsberechtigte Person')).toBeNull();

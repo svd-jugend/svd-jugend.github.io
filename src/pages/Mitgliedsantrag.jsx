@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { isMinor, isValidGermanIban, normalizeIban } from '../lib/antragHelpers';
 import aufnahmeantragPdf from '../../assets/downloads/Aufnahmeantrag_SV_Dettingen.pdf';
+import satzungPdf from '../../assets/downloads/Satzung_SV_Dettingen.pdf';
 
 // Online-Aufnahmeantrag: Die Angaben werden im Browser in den echten PDF-Antrag eingetragen.
 // Nichts wird verschickt oder gespeichert. pdf-lib wird erst beim Erstellen nachgeladen.
@@ -263,6 +264,11 @@ function Mitgliedsantrag() {
                 <input type="checkbox" checked={data.satzung} onChange={set('satzung')} />
                 <span>Ich bestätige, eine Kopie der Vereinssatzung erhalten zu haben und erkenne diese an.</span>
               </label>
+              <p className="antrag-hint antrag-check-note">
+                <a href={satzungPdf} target="_blank" rel="noopener noreferrer">
+                  Vereinssatzung lesen (PDF, 1,2&nbsp;MB)
+                </a>
+              </p>
               <label className="antrag-check">
                 <input type="checkbox" checked={data.datenschutz} onChange={set('datenschutz')} />
                 <span>

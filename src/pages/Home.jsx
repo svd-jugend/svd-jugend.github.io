@@ -29,7 +29,7 @@ function Home() {
           </h1>
           <div className="anim-in d3">
             <p className="hero-lead">
-              Schön, dass du hier bist! Lerne Schach von Grund auf, finde Freunde und spiel in unseren Jugendmannschaften – für alle von 6 bis 18.
+              Schön, dass du hier bist! Lerne Schach von Grund auf, finde Freunde und spiel in unseren Jugendmannschaften – für alle von 7 bis 18.
             </p>
             <div className="hero-buttons">
               <Link to="/training" className="btn btn-primary">
@@ -61,7 +61,7 @@ function Home() {
           </div>
           <div className="info-box">
             <dt>Wer</dt>
-            <dd>Alle von <span className="nowrap">6 bis 18</span><br /><span className="info-sub">Einsteiger und Turnierspieler</span></dd>
+            <dd>Alle von <span className="nowrap">7 bis 18</span><br /><span className="info-sub">Einsteiger und Turnierspieler</span></dd>
           </div>
         </dl>
       </section>

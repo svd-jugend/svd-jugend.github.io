@@ -58,7 +58,7 @@ function Training() {
   const faqs = [
     {
       question: 'Ab welchem Alter kann mein Kind mitmachen?',
-      answer: 'Ein Einstieg ist typischerweise ab ca. 6 bis 7 Jahren sinnvoll. Sobald Kinder die Zahlen 1 bis 8 und die Buchstaben A bis H lesen können und sich 15 bis 20 Minuten am Stück konzentrieren können, steht den ersten Zügen nichts im Weg.',
+      answer: 'Mitmachen kann man ab 7 Jahren. Sobald Kinder die Zahlen 1 bis 8 und die Buchstaben A bis H lesen können und sich 15 bis 20 Minuten am Stück konzentrieren können, steht den ersten Zügen nichts im Weg.',
     },
     {
       question: 'Muss mein Kind bereits Vorkenntnisse haben?',
@@ -116,7 +116,7 @@ function Training() {
                   <div className="detail-row">
                     <div className="detail-label">Zielgruppe</div>
                     <div className="detail-value">
-                      Kinder und Jugendliche von 6 bis 18 Jahren. Sowohl absolute Einsteiger als auch erfahrene Turnierspieler.
+                      Kinder und Jugendliche von 7 bis 18 Jahren. Sowohl absolute Einsteiger als auch erfahrene Turnierspieler.
                     </div>
                   </div>
                   <div className="detail-row">

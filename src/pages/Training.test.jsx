@@ -44,7 +44,7 @@ test('FAQ-Knopf steuert seine Antwort (aria-controls)', () => {
   const first = screen.getByRole('button', { name: /Ab welchem Alter/ });
   const panel = document.getElementById(first.getAttribute('aria-controls'));
   expect(panel).not.toBeNull();
-  expect(panel).toHaveTextContent(/ab ca\. 6 bis 7 Jahren/);
+  expect(panel).toHaveTextContent(/Mitmachen kann man ab 7 Jahren/);
 });
 
 test('Stufenwechsel wird angesagt (aria-live)', () => {
