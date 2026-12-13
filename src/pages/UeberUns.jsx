@@ -13,7 +13,7 @@ function UeberUns() {
       <div className="page-hero">
         <div className="container">
           <p className="eyebrow">Wer wir sind</p>
-          <h1>Die Schach&shy;jugend des SV Dettingen/<wbr />Erms</h1>
+          <h1>Schach&shy;jugend des SV Dettingen/<wbr />Erms</h1>
         </div>
       </div>
 
@@ -94,7 +94,7 @@ function UeberUns() {
           <section id="team" className="content-section reveal-element" ref={s3}>
             <div className="editorial-grid">
               <div className="grid-left">
-                <h2>Das Trainerteam</h2>
+                <h2 className="hyphens-manual">Das Trainerteam</h2>
                 <div className="section-rule" />
               </div>
               <div className="grid-right">

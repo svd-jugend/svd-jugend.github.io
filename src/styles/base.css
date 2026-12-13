@@ -154,6 +154,8 @@ html { scrollbar-color: var(--line-strong) var(--bg); }
 
 /* Zeitspannen u. ä. nicht am Gedankenstrich umbrechen */
 .nowrap { white-space: nowrap; }
+/* Nur an den mit &shy; markierten Stellen trennen */
+.hyphens-manual { hyphens: manual; }
 
 .visually-hidden {
   position: absolute;
