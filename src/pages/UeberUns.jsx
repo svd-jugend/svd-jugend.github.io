@@ -156,14 +156,6 @@ function UeberUns() {
                       <a href="mailto:jugend@schach-dettingen.de">jugend@schach-dettingen.de</a>
                     </div>
                   </div>
-                  <div className="detail-row">
-                    <div className="detail-label">Hilfe außerhalb des Vereins</div>
-                    <div className="detail-value">
-                      <a href="https://www.nummergegenkummer.de/" target="_blank" rel="noopener noreferrer">Nummer gegen Kummer</a>:{' '}
-                      <strong className="nowrap">116 111</strong> – kostenlos und anonym, auch wenn du lieber mit jemandem
-                      außerhalb des Vereins sprechen möchtest.
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
